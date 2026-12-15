@@ -1,0 +1,347 @@
+{
+  "schemaVersion": 2,
+  "name": "Folio 官方插件仓库",
+  "repository": "https://code.cave.im/cave/Folio-PluginKit/raw/branch/main/registry/repo.json",
+  "revision": 1,
+  "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
+  "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
+  "publisher": "folio-official",
+  "revoked": [],
+  "rotations": [],
+  "plugins": [
+    {
+      "id": "douban_hot",
+      "name": "豆瓣热门",
+      "version": "1.3.2",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示",
+      "minimumPluginAPI": 2,
+      "dependencies": [
+        "scraper_tmdb",
+        "scraper_douban"
+      ],
+      "capabilities": [],
+      "nsfw": false,
+      "systemImage": "flame.fill",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣热门\n\n热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示。\n\n安装并启用后，在影院中选择此在线片库。\n",
+      "changelog": "## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "da275da5813913c9191796e1b7b7b3c6a6c6488a0e70d7fff20a1a3e67eedd0d",
+      "sha256": "3d2daf4f9a3f254c0cc51be1ed5a61e4f8addef14857710fce4aa9279b7308a9",
+      "size": 20862,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.2/douban_hot-1.3.2.folio"
+    },
+    {
+      "id": "jable_discovery",
+      "name": "Jable 发现",
+      "version": "1.3.7",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "最新上市、精选、主题与演员目录",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "directPlayback",
+        "nsfw",
+        "pagination",
+        "featuredFeed"
+      ],
+      "nsfw": true,
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "jable.tv"
+        ]
+      },
+      "description": "# Jable 发现\n\n最新上市、精选、主题与演员目录。\n\n安装并启用后，在影院中选择此在线片库。\n",
+      "changelog": "## 1.3.7\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "a9922fefb4b4b170dc0737c6d2c51c48c0a8d9ae6911b62100b2ce20ecdf2a1e",
+      "sha256": "c1808ce3d6e4f4e11aed6389586ef57c7ace26c7746032b7ddfb939c36fe72cc",
+      "size": 44672,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fjable_discovery%2Fv1.3.7/jable_discovery-1.3.7.folio"
+    },
+    {
+      "id": "scraper_avbase",
+      "name": "AVBase",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.avbase.net"
+        ]
+      },
+      "description": "# AVBase\n\nDMM / 作品番号、封面、女优百科与高清剧照。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "00824037e793d82631aa338be393e623bb43522e06e661e598540070c0521c99",
+      "sha256": "3e9b409ce144f50d8e8a886ab4155bfd48ba0745a8a5e2f017354f657fe39728",
+      "size": 4640,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_avbase%2Fv1.0.1/scraper_avbase-1.0.1.folio"
+    },
+    {
+      "id": "scraper_douban",
+      "name": "豆瓣",
+      "version": "1.0.2",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "systemImage": "star.bubble",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣\n\n中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "9a59a9ccd213a99a5806d5a2daf91bdcf0eb8cf046b1d8b277d862778c79909d",
+      "sha256": "9e682d0188859c75b8c30549a9b1feb24d15c0a9c274bdf8922fa09683d7c8a5",
+      "size": 24566,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_douban%2Fv1.0.2/scraper_douban-1.0.2.folio"
+    },
+    {
+      "id": "scraper_fanza",
+      "name": "FANZA (DMM)",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "DMM 官方 GraphQL 元数据与高清样本图",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "play.rectangle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.dmm.com",
+          "www.dmm.co.jp"
+        ]
+      },
+      "description": "# FANZA (DMM)\n\nDMM 官方 GraphQL 元数据与高清样本图。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "46e8680b9088e7565c7c3bd16998d28141e302f86c83768176ab852cfca73fb6",
+      "sha256": "7cfcb6bd1d77cb5fe0df5e001da297d668e2dcf2fdcd61f977b229d61fde261d",
+      "size": 4593,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fanza%2Fv1.0.1/scraper_fanza-1.0.1.folio"
+    },
+    {
+      "id": "scraper_fc2",
+      "name": "FC2",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "FC2-PPV 专属封面与标题抓取",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "video.badge.checkmark",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "adult.contents.fc2.com"
+        ]
+      },
+      "description": "# FC2\n\nFC2-PPV 专属封面与标题抓取。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "9f01b16e8b4ca1301b401df373da1a36188213b72841584972c197a45fcbe46a",
+      "sha256": "9d11b2fee93ab654654302954390b32e70aac534303b48a5ada7a90483fab62f",
+      "size": 3848,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fc2%2Fv1.0.1/scraper_fc2-1.0.1.folio"
+    },
+    {
+      "id": "scraper_jav321",
+      "name": "Jav321",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "番号与简介补充数据源",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "doc.text.magnifyingglass",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.jav321.com"
+        ]
+      },
+      "description": "# Jav321\n\n番号与简介补充数据源。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "1741e2f642e5eb7c1e039bc17fee8653999959ab2fd3c1d3698d4670a71450f0",
+      "sha256": "5ffac2abe7f4e60bd08aca6974f517efa8a8a383afefe268ed57a70efc055cc1",
+      "size": 3787,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_jav321%2Fv1.0.1/scraper_jav321-1.0.1.folio"
+    },
+    {
+      "id": "scraper_javbus",
+      "name": "JavBus",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "番号、演员与剧照刮削，支持自定义镜像域名",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "globe",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.javbus.com"
+        ]
+      },
+      "description": "# JavBus\n\n番号、演员与剧照刮削，支持自定义镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "16b51f962c413878519919f662147ae72801397b39e2b04e6db4d7ed57c864a0",
+      "sha256": "d3146f9fab9adce941b7a9c23e0e86f6738d2be9c5cc5b29e3602bc4df068728",
+      "size": 4545,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javbus%2Fv1.0.1/scraper_javbus-1.0.1.folio"
+    },
+    {
+      "id": "scraper_javdb",
+      "name": "JavDB",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "person.text.rectangle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "javdb.com"
+        ]
+      },
+      "description": "# JavDB\n\n中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "6f9daa8568f12a67ded0087f1dec8b58359f45535eeeb280ed280c846e46c9d3",
+      "sha256": "ad4610098cf15bff316a0b6066819d6a6df6e92e8f425a6bd063487a30f90c6b",
+      "size": 5029,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javdb%2Fv1.0.1/scraper_javdb-1.0.1.folio"
+    },
+    {
+      "id": "scraper_sukebei",
+      "name": "Sukebei",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "社区磁力与冷门番号封面补充",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "systemImage": "network",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "sukebei.nyaa.si"
+        ]
+      },
+      "description": "# Sukebei\n\n社区磁力与冷门番号封面补充。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "ae37ff196a41209b7b49138d5093cd517cf57906718607f19db8eae9e10cd951",
+      "sha256": "0dd7aa80e97fbcba71044d5eabcf3c20dba20cbf47b0d20fd18a5ec6dfc2eff9",
+      "size": 3416,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_sukebei%2Fv1.0.1/scraper_sukebei-1.0.1.folio"
+    },
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
+      "version": "1.2.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "768e9a97bcc1ad43eaa4a104d1fbe0b94bb43263acb028d974940a7443af868b",
+      "sha256": "6eb9ba1f72a9f3c0f1517c44312675b0ff5302904d2601174497a455ad3eeee8",
+      "size": 9423,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_tmdb%2Fv1.2.1/scraper_tmdb-1.2.1.folio"
+    }
+  ],
+  "history": []
+}
