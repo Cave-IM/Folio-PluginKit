@@ -1,0 +1,9 @@
+packages/*/*.js
+node_modules/
+dist/
+.astro/
+.env*
+*.pem
+*.key
+*.folio
+*.tsbuildinfo

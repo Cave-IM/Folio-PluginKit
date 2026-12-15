@@ -1,0 +1,21 @@
+{
+  "manifestVersion": 2,
+  "id": "example-feed",
+  "name": "示例片库",
+  "version": "1.0.0",
+  "kind": "feed",
+  "runtime": "js",
+  "entry": "src/index.js",
+  "author": {
+    "name": "Example"
+  },
+  "summary": "离线演示",
+  "minimumPluginAPI": 2,
+  "capabilities": [],
+  "dependencies": [],
+  "permissions": {
+    "network": []
+  },
+  "configFields": [],
+  "nsfw": false
+}

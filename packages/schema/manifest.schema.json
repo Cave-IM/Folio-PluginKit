@@ -1,0 +1,136 @@
+{
+  "type": "object",
+  "required": [
+    "manifestVersion",
+    "id",
+    "name",
+    "version",
+    "kind",
+    "runtime",
+    "entry",
+    "author",
+    "summary",
+    "minimumPluginAPI",
+    "capabilities",
+    "dependencies",
+    "permissions",
+    "configFields",
+    "nsfw"
+  ],
+  "properties": {
+    "manifestVersion": {
+      "const": 2
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,7})(\\.(0|[1-9][0-9]{0,7})){2}$"
+    },
+    "kind": {
+      "enum": ["feed", "scraper"]
+    },
+    "runtime": {
+      "const": "js"
+    },
+    "entry": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "author": {
+      "type": "object",
+      "required": ["name"],
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4096
+        }
+      }
+    },
+    "summary": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "minimumPluginAPI": {
+      "const": 2
+    },
+    "capabilities": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "uniqueItems": true,
+      "maxItems": 128
+    },
+    "dependencies": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[a-zA-Z0-9_-]{1,80}$"
+      },
+      "uniqueItems": true,
+      "maxItems": 128
+    },
+    "permissions": {
+      "type": "object",
+      "required": ["network"],
+      "properties": {
+        "network": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z0-9.-]+$"
+          },
+          "uniqueItems": true,
+          "maxItems": 128
+        }
+      }
+    },
+    "configFields": {
+      "type": "array"
+    },
+    "nsfw": {
+      "type": "boolean"
+    },
+    "icon": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 4096
+      },
+      "uniqueItems": true,
+      "maxItems": 128
+    },
+    "description": {
+      "type": "string",
+      "maxLength": 12000
+    },
+    "changelog": {
+      "type": "string",
+      "maxLength": 12000
+    },
+    "systemImage": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 4096
+    }
+  }
+}
