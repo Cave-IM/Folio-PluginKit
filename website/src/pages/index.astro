@@ -1,0 +1,29 @@
+---
+import Layout from '../Layout.astro'
+import {base,repo,art,label} from '../catalog'
+---
+<Layout title="插件商店">
+<div class="hero"><h1>探索 Folio 插件</h1><input type="search" placeholder="搜索名称、作者或功能" aria-label="搜索插件"/></div>
+<div class="row filters">{['全部插件','在线片库','刮削源'].map((name,i)=><button data-filter={['','feed','scraper'][i]} aria-pressed={i===0?'true':'false'}>{name}</button>)}<label><input type="checkbox"/> 显示敏感内容</label></div>
+<section class="grid">{repo.plugins.map(p=><a class="card" href={base+p.id+'/'} data-kind={p.kind} data-sensitive={Number(p.nsfw)} hidden={p.nsfw}>
+<div class="row">{p.icon?<img class="icon" src={art(p,p.icon)} alt=""/>:<span class={'icon '+p.kind}>{p.name[0]}</span>}<div><strong>{p.name}</strong><br/><small>{p.author.name} · 官方签名 ✓</small></div></div>
+<p>{p.summary}</p><small>{label(p)} · v{p.version}</small></a>)}</section><p id="empty" hidden>没有匹配的插件</p>
+<script>
+let kind=''
+const search=document.querySelector<HTMLInputElement>('[type=search]')!, sensitive=document.querySelector<HTMLInputElement>('[type=checkbox]')!
+function filter(){
+let count=0
+for(const el of document.querySelectorAll<HTMLElement>('.card')){
+el.hidden=!!((kind&&kind!==el.dataset.kind)||(!sensitive.checked&&el.dataset.sensitive==='1')||!el.textContent.toLowerCase().includes(search.value.trim().toLowerCase()))
+if(!el.hidden)count++
+}
+document.querySelector('#empty')!.toggleAttribute('hidden',!!count)
+}
+for(const el of document.querySelectorAll<HTMLButtonElement>('[data-filter]')) el.onclick=()=>{
+kind=el.dataset.filter!
+document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)))
+filter()
+}
+search.oninput=sensitive.onchange=filter
+</script>
+</Layout>

@@ -32,12 +32,12 @@ function auth() {
     Buffer.from(value("username") + ":" + value("password")).toString("base64")
   );
 }
-async function request(route: string, body?: any):Promise<any> {
+async function request(route: string, body?: any): Promise<any> {
   if (route.startsWith("/tags/")) {
-    for (let page=1; ;page++){
-      const releases:any[]=await request("?limit=50&page="+page)
-      const match=releases.find(x=>x.tag_name===route.slice(6))
-      if(match || !releases.length) return match ?? null
+    for (let page = 1; ; page++) {
+      const releases: any[] = await request("?limit=50&page=" + page);
+      const match = releases.find((x) => x.tag_name === route.slice(6));
+      if (match || !releases.length) return match ?? null;
     }
   }
   const form = body instanceof FormData;
@@ -86,7 +86,9 @@ async function release(out: string, item: any, repo: string) {
       );
     }
     const current = await request("/" + info.id);
-    const url = current.assets.find((x:any)=>x.name===name).browser_download_url;
+    const url = current.assets.find(
+      (x: any) => x.name === name,
+    ).browser_download_url;
     let actual: Buffer;
     try {
       actual = await download(url);
@@ -107,7 +109,10 @@ async function release(out: string, item: any, repo: string) {
       write(path.join(repo, "mirror", name), data);
       item.packageURL = remote + "/raw/branch/main/registry/mirror/" + name;
     }
-    if(!actual.equals(data)) actual=await download(url+"?sha256="+hash(data))
+    if (!actual.equals(data)) {
+      await new Promise((resolve) => setTimeout(resolve, 1500));
+      actual = await download(url);
+    }
     assert(actual.equals(data), "immutable asset differs: " + name);
     if (suffix === ".folio" && !item.packageURL.includes("/mirror/"))
       item.packageURL = url;
@@ -127,6 +132,11 @@ export async function publish(root: string, out: string, selected?: string) {
     "use a clean publication checkout",
   );
   git("pull", "--ff-only", "origin", "main");
+  assert.equal(
+    git("rev-parse", "HEAD"),
+    git("rev-parse", "origin/main"),
+    "use a fresh public checkout",
+  );
   const repo = path.join(kit, "registry");
   const last = fs.existsSync(repo + "/repo.json") ? registry(repo) : null;
   const entries: any[] = last?.plugins ?? [],

@@ -1,0 +1,5 @@
+---
+import Layout from '../../Layout.astro'
+import {docs,base} from '../../catalog'
+---
+<Layout title="开发文档"><article><h1>开发文档</h1>{docs.map(d=><p><a href={base+'docs/'+d.id+'/'}>{d.title}</a></p>)}</article></Layout>

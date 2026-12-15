@@ -1,0 +1,7 @@
+---
+import Layout from '../../Layout.astro'
+import {docs} from '../../catalog'
+export function getStaticPaths(){return docs.map(d=>({params:{id:d.id},props:{d}}))}
+const {d}=Astro.props
+---
+<Layout title={d.title}><article set:html={d.html}/></Layout>

@@ -1,0 +1,25 @@
+---
+import Layout from '../Layout.astro'
+import {repo,base,markdown,art,label} from '../catalog'
+export function getStaticPaths(){return repo.plugins.map(p=>({params:{id:p.id},props:{p}}))}
+const {p}=Astro.props
+---
+<Layout title={p.name}>
+<a href={base}>← 插件商店</a>
+<article>
+<h1>{p.name}</h1>
+<p>{p.author.name} · 官方签名 ✓ · v{p.version} · {label(p)}</p>
+<details open={!p.nsfw}>
+<summary>{p.nsfw?'含敏感内容，点击查看':'插件详情'}</summary>
+<p class="row"><a class="action" href={p.packageURL}>下载插件</a><button data-copy={p.packageURL}>复制安装地址</button></p>
+<div class="shots">{p.screenshots.map(s=><a href={art(p,s)}><img src={art(p,s)} loading="lazy" alt={p.name}/></a>)}</div>
+<div set:html={markdown(p.description||p.summary)}/>
+<h2>依赖插件</h2>
+{p.dependencies.length?p.dependencies.map(id=><p><a href={base+id+'/'}>{repo.plugins.find(x=>x.id===id)?.name}</a></p>):'无'}
+<h2>网络权限</h2><p>{p.permissions.network.join('、')||'无'}</p>
+<h2>更新日志</h2><div set:html={markdown(p.changelog)}/>
+<h2>历史版本</h2>{repo.history.filter(x=>x.id===p.id).map(x=><p><a href={x.packageURL}>v{x.version}</a></p>)}
+<h2>签名与完整性</h2><p>Ed25519 公钥指纹<br/><code>{repo.keyId}</code></p>
+<p>SHA-256<br/><code>{p.sha256}</code></p>
+</details></article>
+</Layout>

@@ -1,0 +1,42 @@
+import fs from "node:fs";
+import crypto from "node:crypto";
+import { marked } from "marked";
+import sanitize from "sanitize-html";
+const read = (name: string) => fs.readFileSync("../" + name);
+const key = Buffer.from(
+  JSON.parse(read("keys.json").toString()).signing,
+  "base64",
+);
+const data = read("registry/repo.json");
+const publicKey = crypto.createPublicKey({
+  format: "der",
+  type: "spki",
+  key: Buffer.concat([Buffer.from("302a300506032b6570032100", "hex"), key]),
+});
+if (!crypto.verify(null, data, publicKey, read("registry/repo.sig")))
+  throw Error("Invalid registry");
+export const repo = JSON.parse(data.toString());
+export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
+export const git = "https://code.cave.im/cave/Folio-PluginKit";
+export const markdown = (s: string) =>
+  sanitize(marked.parse(s, { async: false }));
+export const docs = fs
+  .readdirSync("../docs")
+  .filter((x) => x.endsWith(".md"))
+  .map((file) => {
+    const text = read("docs/" + file).toString();
+    return {
+      title: text.split("\n")[0].slice(2),
+      id: file.slice(0, -3),
+      html: markdown(text),
+    };
+  });
+export const art = (p: any, file: string) =>
+  git +
+  "/raw/branch/main/registry/assets/" +
+  p.id +
+  "-" +
+  p.version +
+  "/" +
+  file;
+export const label = (p: any) => (p.kind === "feed" ? "在线片库" : "刮削源");

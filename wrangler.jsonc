@@ -1,0 +1,15 @@
+{
+  "name": "folio-plugin-store",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": false,
+  "preview_urls": false,
+  "routes": [
+    {
+      "pattern": "cave.im/plugins/*",
+      "zone_name": "cave.im"
+    }
+  ],
+  "assets": {
+    "directory": "./website/.worker"
+  }
+}

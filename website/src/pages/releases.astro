@@ -1,0 +1,5 @@
+---
+import Layout from '../Layout.astro'
+import {repo} from '../catalog'
+---
+<Layout title="版本记录"><article><h1>版本记录</h1>{[...repo.plugins,...repo.history].map(p=><details open={!p.nsfw}><summary>{p.nsfw?'含敏感内容':p.name}</summary><a href={p.packageURL}>{p.name} v{p.version}</a></details>)}</article></Layout>
