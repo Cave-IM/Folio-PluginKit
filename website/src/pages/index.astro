@@ -1,29 +1,126 @@
 ---
-import Layout from '../Layout.astro'
-import {base,repo,art,label} from '../catalog'
+import Layout from "../Layout.astro";
+import Mark from "../Mark.astro";
+import { base, repo, label } from "../catalog";
+const categories = [
+  ["", "全部插件", "layout-grid"],
+  ["feed", "在线片库", "movie"],
+  ["scraper", "刮削源", "database"],
+];
 ---
+
 <Layout title="插件商店">
-<div class="hero"><h1>探索 Folio 插件</h1><input type="search" placeholder="搜索名称、作者或功能" aria-label="搜索插件"/></div>
-<div class="row filters">{['全部插件','在线片库','刮削源'].map((name,i)=><button data-filter={['','feed','scraper'][i]} aria-pressed={i===0?'true':'false'}>{name}</button>)}<label><input type="checkbox"/> 显示敏感内容</label></div>
-<section class="grid">{repo.plugins.map(p=><a class="card" href={base+p.id+'/'} data-kind={p.kind} data-sensitive={Number(p.nsfw)} hidden={p.nsfw}>
-<div class="row">{p.icon?<img class="icon" src={art(p,p.icon)} alt=""/>:<span class={'icon '+p.kind}>{p.name[0]}</span>}<div><strong>{p.name}</strong><br/><small>{p.author.name} · 官方签名 ✓</small></div></div>
-<p>{p.summary}</p><small>{label(p)} · v{p.version}</small></a>)}</section><p id="empty" hidden>没有匹配的插件</p>
-<script>
-let kind=''
-const search=document.querySelector<HTMLInputElement>('[type=search]')!, sensitive=document.querySelector<HTMLInputElement>('[type=checkbox]')!
-function filter(){
-let count=0
-for(const el of document.querySelectorAll<HTMLElement>('.card')){
-el.hidden=!!((kind&&kind!==el.dataset.kind)||(!sensitive.checked&&el.dataset.sensitive==='1')||!el.textContent.toLowerCase().includes(search.value.trim().toLowerCase()))
-if(!el.hidden)count++
-}
-document.querySelector('#empty')!.toggleAttribute('hidden',!!count)
-}
-for(const el of document.querySelectorAll<HTMLButtonElement>('[data-filter]')) el.onclick=()=>{
-kind=el.dataset.filter!
-document.querySelectorAll('[data-filter]').forEach(x=>x.setAttribute('aria-pressed',String(x===el)))
-filter()
-}
-search.oninput=sensitive.onchange=filter
-</script>
+  <section class="hero">
+    <div class="wrap">
+      <img
+        class="layers"
+        src={base + "layers.webp"}
+        fetchpriority="high"
+        alt=""
+      />
+      <div class="intro">
+        <h1>Folio 插件商店</h1>
+        <p>发现在线片库与刮削源，<wbr />丰富你的私人影院。</p>
+        <div class="actions">
+          <button class="primary" data-copy={repo.repository}>
+            <i class="ti ti-copy"></i>复制官方仓库地址
+          </button>
+          <a href={base + "docs/"}>
+            <i class="ti ti-book"></i>开发文档
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <div class="wrap catalog">
+    <div class="toolbar">
+      <div class="tabs">
+        {categories.map(([id, name, icon]) => (
+          <button data-filter={id} aria-pressed={id ? "false" : "true"}>
+            <i class={"ti ti-" + icon}></i>
+            {name}
+          </button>
+        ))}
+      </div>
+      <label class="toggle">
+        <input type="checkbox" />
+        显示敏感内容
+      </label>
+      <label class="search">
+        <i class="ti ti-search"></i>
+        <input
+          type="search"
+          placeholder="搜索插件、作者或功能"
+          aria-label="搜索插件"
+        />
+      </label>
+    </div>
+    <section class="grid">
+      {repo.plugins.map((p) => (
+        <a
+          class="card"
+          data-kind={p.kind}
+          data-sensitive={Number(p.nsfw)}
+          hidden={p.nsfw}
+          href={base + p.id + "/"}
+        >
+          <div class="identity">
+            <Mark p={p} />
+            <div>
+              <h2>{p.name}</h2>
+              <span class="publisher">
+                {p.author.name}
+                <i
+                  class="ti ti-rosette-discount-check"
+                  title="官方签名已验证"
+                ></i>
+              </span>
+            </div>
+            <i class="ti ti-arrow-up-right corner"></i>
+          </div>
+          <p>{p.summary}</p>
+          <div class="meta">
+            <span>{label(p)}</span>
+            <code>v{p.version}</code>
+          </div>
+        </a>
+      ))}
+    </section>
+    <p hidden id="empty" role="status">
+      没有匹配的插件，试试其他关键词或分类。
+    </p>
+  </div>
+  <script>
+    let kind = "";
+    const search = document.querySelector<HTMLInputElement>("[type=search]")!;
+    const sensitive =
+      document.querySelector<HTMLInputElement>("[type=checkbox]")!;
+    const filters =
+      document.querySelectorAll<HTMLButtonElement>("[data-filter]");
+    function filter() {
+      let count = 0;
+      const query = search.value.trim().toLowerCase();
+      for (const card of document.querySelectorAll<HTMLElement>(".card")) {
+        const matches = !kind || kind === card.dataset.kind;
+        const allowed = sensitive.checked || card.dataset.sensitive === "0";
+        card.hidden = !(
+          matches &&
+          allowed &&
+          card.textContent.toLowerCase().includes(query)
+        );
+        if (!card.hidden) count++;
+      }
+      document.querySelector("#empty")!.toggleAttribute("hidden", count > 0);
+    }
+    for (const button of filters)
+      button.onclick = () => {
+        kind = button.dataset.filter!;
+        filters.forEach((tab) =>
+          tab.setAttribute("aria-pressed", String(tab === button)),
+        );
+        filter();
+      };
+    search.oninput = sensitive.onchange = filter;
+    window.addEventListener("pageshow", filter);
+  </script>
 </Layout>

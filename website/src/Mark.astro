@@ -1,0 +1,36 @@
+---
+import { art } from "./catalog";
+const { p } = Astro.props;
+const icons = {
+  douban_hot: ["flame", "#ff9850", "#f13627"],
+  jable_discovery: ["player-play", "#ff6197", "#ca1556"],
+  scraper_avbase: ["stack-2", "#906cff", "#5444c6"],
+  scraper_fanza: ["movie", "#ff596b", "#c31836"],
+  scraper_fc2: ["diamond", "#55bfff", "#0d58de"],
+  scraper_jav321: ["numbers", "#fcab43", "#df5d13"],
+  scraper_javbus: ["bus", "#46cad6", "#0d738d"],
+  scraper_javdb: ["database", "#727fff", "#4435cb"],
+  scraper_sukebei: ["magnet", "#bf79f9", "#8028a9"],
+  scraper_douban: ["豆", "#27cf68", "#02a447"],
+  scraper_tmdb: ["TMDB", "#123951", "#092637"],
+};
+const [symbol, start, end] = icons[p.id] ?? ["puzzle", "#548bff", "#104fc8"];
+---
+
+{p.icon ? (
+  <img class="mark" src={art(p, p.icon)} alt="" />
+) : (
+  <span
+    class="mark"
+    aria-hidden="true"
+    style={{ background: "linear-gradient(145deg," + start + "," + end + ")" }}
+  >
+    {symbol === "豆" ? (
+      <b style="font-size:.64em">豆</b>
+    ) : symbol === "TMDB" ? (
+      <b class="tmdb">TMDB</b>
+    ) : (
+      <i class={"ti ti-" + symbol}></i>
+    )}
+  </span>
+)}

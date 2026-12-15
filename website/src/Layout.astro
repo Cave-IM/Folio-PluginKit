@@ -1,29 +1,99 @@
 ---
-import {base,git,repo} from './catalog'
-const {title}=Astro.props
+import "@tabler/icons-webfont/dist/tabler-icons.min.css";
+import "./store.css";
+import { base, git, repo } from "./catalog";
+const { title } = Astro.props;
+const links = [
+  ["", "插件商店"],
+  ["releases/", "版本记录"],
+  ["docs/", "开发文档"],
+];
+const section =
+  links
+    .slice(1)
+    .find(([path]) => Astro.url.pathname.startsWith(base + path))?.[0] ?? "";
 ---
+
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/><title>{title} · Folio Plugins</title></head>
-<body><header><nav><a class="brand" href={base}>Folio Plugins</a><a href={base+'docs/'}>开发文档</a><a href={base+'releases/'}>版本</a><a href={git}>Git ↗</a></nav></header>
-<main><slot/></main>
-<footer><button data-copy={repo.repository}>复制官方仓库地址</button></footer>
-<script>
-for(const el of document.querySelectorAll<HTMLButtonElement>('[data-copy]')){
- el.onclick=async()=>{
- const txt=el.dataset.copy!
- try{await navigator.clipboard.writeText(txt);const label=el.innerText;el.innerText='已复制';setTimeout(()=>el.innerText=label,1700)}
- catch{prompt('请复制地址',txt)}
- }
-}
-</script>
-</body></html>
-<style is:global>
-:root{color-scheme:light dark;--bg:#f5f5f7;--paper:white;--text:#1d1d1f;--muted:#64646a;--blue:#075ec6}
-@media(prefers-color-scheme:dark){:root{--bg:#101012;--paper:#202023;--text:#fafafa;--muted:#b1b1b9;--blue:#77baff}}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 -apple-system,BlinkMacSystemFont,system-ui,sans-serif;overflow-wrap:anywhere}
-header{background:var(--paper)}nav,main,footer{width:min(1080px,92%);margin:auto}nav,.row{display:flex;align-items:center;gap:16px}nav{height:64px;font-size:14px}.brand{font-weight:750;margin-right:auto;font-size:18px;color:inherit}
-a,button{color:var(--blue);text-decoration:none;cursor:pointer}a:hover{text-decoration:underline}button,.action,input{border:none;background:var(--paper);padding:11px 17px;font:inherit;border-radius:30px}button[aria-pressed=true],.action{background:#0865dc;color:white}
-.hero,footer{text-align:center;padding:6vh 0}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;line-height:1.15}input[type=search]{width:min(540px,100%);padding:16px 24px}small,p{color:var(--muted)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(310px,100%),1fr));gap:18px}
-article,.card{display:block;background:var(--paper);border-radius:23px;padding:24px;color:inherit}article{margin:24px auto;max-width:850px}.card:hover{box-shadow:0 8px 28px #0001;text-decoration:none}.icon{display:grid;place-items:center;width:58px;height:58px;border-radius:15px;background:linear-gradient(145deg,#407aef,#4935bf);color:white;font:bold 26px system-ui}.scraper{background:linear-gradient(145deg,#0c9896,#105084)}.filters{flex-wrap:wrap;margin-bottom:24px;gap:8px}.filters label{margin-left:auto}pre{overflow:auto}img{max-width:100%}.shots{overflow:auto;display:flex;gap:10px}.shots img{max-height:420px}main{padding-top:28px}[hidden]{display:none!important}summary{cursor:pointer}
-@media(max-width:500px){nav{gap:10px;font-size:13px}.brand{font-size:16px}.filters button{padding:8px 12px}article{padding:16px}}
-</style>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title} · Folio Plugins</title>
+    <script is:inline>
+      try {
+        document.documentElement.dataset.theme =
+          localStorage.getItem("folio-theme") || "dark";
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <header>
+      <nav class="wrap">
+        <a class="brand" href={base}>
+          <span class="logo" aria-hidden="true">
+            <i></i>
+          </span>
+          Folio
+        </a>
+        {links.map(([path, name]) => (
+          <a
+            href={base + path}
+            aria-current={path === section ? "page" : undefined}
+          >
+            {name}
+          </a>
+        ))}
+        <div class="tools">
+          <a href={git} aria-label="Git 仓库">
+            <i class="ti ti-brand-git"></i>
+            <span>Git 仓库</span>
+            <i class="ti ti-arrow-up-right"></i>
+          </a>
+          <button id="theme" aria-label="切换明暗主题">
+            <i class="ti ti-sun"></i>
+            <i class="ti ti-moon"></i>
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main>
+      <slot />
+    </main>
+    <footer class="wrap">
+      <span>Folio Plugins</span>
+      <button data-copy={repo.repository}>
+        <i class="ti ti-copy"></i>复制仓库地址
+      </button>
+    </footer>
+    <div id="toast" role="status" hidden></div>
+    <script>
+      const root = document.documentElement;
+      document.querySelector("#theme")!.addEventListener("click", () => {
+        const theme = root.dataset.theme === "light" ? "dark" : "light";
+        root.dataset.theme = theme;
+        try {
+          localStorage.setItem("folio-theme", theme);
+        } catch {}
+      });
+      const toast = document.querySelector<HTMLElement>("#toast")!;
+      let timer: number;
+      for (const button of document.querySelectorAll<HTMLButtonElement>(
+        "[data-copy]",
+      )) {
+        button.onclick = async () => {
+          const text = button.dataset.copy!;
+          try {
+            await navigator.clipboard.writeText(text);
+            toast.textContent = "已复制到剪贴板";
+            toast.hidden = false;
+            clearTimeout(timer);
+            timer = window.setTimeout(() => (toast.hidden = true), 1800);
+          } catch {
+            prompt("请复制地址", text);
+          }
+        };
+      }
+    </script>
+  </body>
+</html>
