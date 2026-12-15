@@ -32,7 +32,14 @@ function auth() {
     Buffer.from(value("username") + ":" + value("password")).toString("base64")
   );
 }
-async function request(route: string, body?: any) {
+async function request(route: string, body?: any):Promise<any> {
+  if (route.startsWith("/tags/")) {
+    for (let page=1; ;page++){
+      const releases:any[]=await request("?limit=50&page="+page)
+      const match=releases.find(x=>x.tag_name===route.slice(6))
+      if(match || !releases.length) return match ?? null
+    }
+  }
   const form = body instanceof FormData;
   const res = await fetch(api + route, {
     redirect: "error",
@@ -78,7 +85,7 @@ async function release(out: string, item: any, repo: string) {
         form,
       );
     }
-    const current = await request("/tags/" + tag);
+    const current = await request("/" + info.id);
     const url = current.assets.find((x:any)=>x.name===name).browser_download_url;
     let actual: Buffer;
     try {
