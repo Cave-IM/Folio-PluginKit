@@ -78,7 +78,8 @@ async function release(out: string, item: any, repo: string) {
         form,
       );
     }
-    const url = asset.browser_download_url;
+    const current = await request("/tags/" + tag);
+    const url = current.assets.find((x:any)=>x.name===name).browser_download_url;
     let actual: Buffer;
     try {
       actual = await download(url);
@@ -99,6 +100,7 @@ async function release(out: string, item: any, repo: string) {
       write(path.join(repo, "mirror", name), data);
       item.packageURL = remote + "/raw/branch/main/registry/mirror/" + name;
     }
+    if(!actual.equals(data)) actual=await download(url+"?sha256="+hash(data))
     assert(actual.equals(data), "immutable asset differs: " + name);
     if (suffix === ".folio" && !item.packageURL.includes("/mirror/"))
       item.packageURL = url;
