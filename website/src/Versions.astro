@@ -1,0 +1,60 @@
+---
+import { repo, revoked, requirement } from "./catalog";
+const { id, historyOnly = false } = Astro.props;
+const versions = [...(historyOnly ? [] : repo.plugins), ...repo.history]
+  .filter((p) => p.id === id)
+  .sort((a, b) => b.version.localeCompare(a.version, "en", { numeric: true }));
+---
+
+{versions.map((p) => (
+  <div class="release">
+    <div>
+      <code>v{p.version}</code>
+      {p.publishedAt && (
+        <time datetime={p.publishedAt}>{p.publishedAt.slice(0, 10)}</time>
+      )}
+      <p>{requirement(p)}</p>
+    </div>
+    {revoked(p) ? (
+      <strong>已吊销</strong>
+    ) : (
+      <a href={p.packageURL} aria-label={"下载 " + p.name + " v" + p.version}>
+        <i class="ti ti-download"></i>
+      </a>
+    )}
+  </div>
+))}
+<style>
+  .release {
+    justify-content: space-between;
+    padding: 12px 0;
+    margin: 0;
+  }
+  .release + .release {
+    border-top: 1px solid var(--line);
+  }
+  .release code {
+    color: var(--ink);
+    font-size: 15px;
+  }
+  time {
+    margin-left: 12px;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  p {
+    font-size: 13px;
+    margin: 3px 0 0;
+  }
+  strong {
+    color: #df7852;
+    white-space: nowrap;
+  }
+  a {
+    padding: 9px;
+    border-radius: 12px;
+    background: var(--wash);
+    color: var(--accent);
+    display: flex;
+  }
+</style>

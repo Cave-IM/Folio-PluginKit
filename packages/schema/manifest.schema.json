@@ -61,8 +61,11 @@
       "minLength": 1,
       "maxLength": 4096
     },
-    "minimumPluginAPI": {
-      "const": 2
+    "minimumPluginAPI": { "type": "integer", "minimum": 2, "maximum": 65535 },
+    "maximumPluginAPI": { "type": "integer", "minimum": 2, "maximum": 65535 },
+    "minimumAppVersion": {
+      "type": "string",
+      "pattern": "^(0|[1-9][0-9]{0,7})(\\.(0|[1-9][0-9]{0,7})){2}$"
     },
     "capabilities": {
       "type": "array",

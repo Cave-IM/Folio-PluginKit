@@ -124,11 +124,53 @@ export function prepare(
   }
   return list;
 }
+export function mergeVersions(previous: any, additions: any[], keyId: string) {
+  const compare = (a: any, b: any) =>
+    a.version.localeCompare(b.version, "en", { numeric: true });
+  const heads = new Map<string, any>();
+  const releases = new Map<string, any>();
+  for (const item of [
+    ...(previous?.plugins ?? []),
+    ...(previous?.history ?? []),
+  ]) {
+    const identity = item.id + "@" + item.version;
+    assert(!releases.has(identity), "duplicate release " + identity);
+    releases.set(identity, item);
+    if (!heads.has(item.id)) heads.set(item.id, item);
+  }
+  const history = [...(previous?.history ?? [])];
+  for (const item of [...additions].sort(compare)) {
+    const identity = item.id + "@" + item.version;
+    const existing = releases.get(identity);
+    if (existing) {
+      assert.equal(
+        existing.sha256,
+        item.sha256,
+        "immutable release " + identity,
+      );
+      continue;
+    }
+    const old = heads.get(item.id);
+    if (old) {
+      assert.equal(old.kind, item.kind);
+      assert(compare(item, old) > 0, "version rollback " + identity);
+      history.unshift(old);
+    }
+    const release = {
+      ...item,
+      publishedAt: item.publishedAt || new Date().toISOString(),
+      signingKeyId: keyId,
+    };
+    heads.set(item.id, release);
+    releases.set(identity, release);
+  }
+  return { plugins: [...heads.values()], history };
+}
+
 export function generate(
   dir: string,
   entries: any[],
   revision: number,
-  history: any[] = [],
   previous?: any,
 ) {
   const signer = signingKey(),
@@ -139,7 +181,8 @@ export function generate(
     url !== official || keys.signing === signingPublicKey,
     "official signer required",
   );
-  graph(entries);
+  const { plugins, history } = mergeVersions(previous, entries, keyId);
+  graph(plugins);
   const policy = process.env.FOLIO_POLICY
     ? read(process.env.FOLIO_POLICY)
     : (previous ?? {});
@@ -152,9 +195,11 @@ export function generate(
       signingPublicKey,
       keyId,
       publisher: signingPublicKey === keys.signing ? "folio-official" : keyId,
-      revoked: policy.revoked ?? [],
+      revoked: [
+        ...new Set([...(previous?.revoked ?? []), ...(policy.revoked ?? [])]),
+      ],
       rotations: policy.rotations ?? [],
-      plugins: entries,
+      plugins,
       history,
     }),
   );

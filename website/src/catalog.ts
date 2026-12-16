@@ -40,3 +40,19 @@ export const art = (p: any, file: string) =>
   "/" +
   file;
 export const label = (p: any) => (p.kind === "feed" ? "在线片库" : "刮削源");
+
+export const revoked = (p: any) =>
+  repo.revoked.includes(p.sha256) ||
+  repo.revoked.includes(p.signingKeyId ?? repo.keyId);
+export const requirement = (p: any) => {
+  const range =
+    p.maximumPluginAPI && p.maximumPluginAPI !== p.minimumPluginAPI
+      ? "–" + p.maximumPluginAPI
+      : "";
+  return (
+    "Plugin API " +
+    p.minimumPluginAPI +
+    range +
+    (p.minimumAppVersion ? " · Folio ≥ " + p.minimumAppVersion : "")
+  );
+};

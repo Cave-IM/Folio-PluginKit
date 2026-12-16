@@ -93,21 +93,8 @@ switch (cmd) {
         url.protocol === "https:" &&
           url.origin === new URL(process.env.FOLIO_REPO_URL!).origin,
       );
-      const old = previous?.plugins.find((p: any) => p.id === entry.id);
-      if (old)
-        assert(
-          old.sha256 === sha256 ||
-            entry.version.localeCompare(old.version, "en", { numeric: true }) >
-              0,
-        );
     }
-    generate(
-      dest,
-      entries,
-      (previous?.revision ?? 0) + 1,
-      previous?.history,
-      previous,
-    );
+    generate(dest, entries, (previous?.revision ?? 0) + 1, previous);
     break;
   }
   case "publish":

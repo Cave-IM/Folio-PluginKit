@@ -1,22 +1,21 @@
 ---
 import Layout from "../Layout.astro";
 import Mark from "../Mark.astro";
+import Versions from "../Versions.astro";
 import { base, repo } from "../catalog";
 ---
 
 <Layout title="版本记录">
   <article>
     <h1>版本记录</h1>
-    {[...repo.plugins, ...repo.history].map((p) => (
+    {repo.plugins.map((p) => (
       <div class="record">
-        <div class="release">
+        <a class="dep" href={base + p.id + "/"}>
           <Mark p={p} />
-          <a href={base + p.id + "/"}>{p.name}</a>
-          <code>v{p.version}</code>
-          <a href={p.packageURL} aria-label={"下载 " + p.name}>
-            <i class="ti ti-download"></i>
-          </a>
-        </div>
+          <b>{p.name}</b>
+          <i class="ti ti-chevron-right"></i>
+        </a>
+        <Versions id={p.id} />
       </div>
     ))}
   </article>

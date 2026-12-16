@@ -73,6 +73,7 @@ async function release(out: string, item: any, repo: string) {
       draft: false,
     }));
   assert.equal(info.tag_name, tag);
+  item.publishedAt = info.published_at || info.created_at;
   for (const suffix of [".folio", ".public.json", ".sha256"]) {
     const name = stem + suffix,
       data = fs.readFileSync(path.join(out, name));
@@ -139,12 +140,11 @@ export async function publish(root: string, out: string, selected?: string) {
   );
   const repo = path.join(kit, "registry");
   const last = fs.existsSync(repo + "/repo.json") ? registry(repo) : null;
-  const entries: any[] = last?.plugins ?? [],
-    history: any[] = last?.history ?? [];
+  const entries: any[] = [];
   const list = prepare(root, out, undefined, "test");
   const changed = [];
   for (const { m, fingerprint } of list) {
-    const old = entries.find((x) => x.id === m.id);
+    const old = last?.plugins.find((x: any) => x.id === m.id);
     if (old?.version === m.version) {
       assert.equal(old.sourceDigest, fingerprint, "bump version: " + m.id);
       continue;
@@ -192,14 +192,9 @@ export async function publish(root: string, out: string, selected?: string) {
     const assets = path.join(out, "assets", stem);
     if (fs.existsSync(assets))
       fs.cpSync(assets, path.join(repo, "assets", stem), { recursive: true });
-    const idx = entries.findIndex((x) => x.id === id);
-    if (idx < 0) entries.push(entry);
-    else {
-      history.unshift(entries[idx]);
-      entries[idx] = entry;
-    }
+    entries.push(entry);
   }
-  generate(repo, entries, (last?.revision ?? 0) + 1, history, last);
+  generate(repo, entries, (last?.revision ?? 0) + 1, last);
   git("add", "--force", "registry");
   git("commit", "-m", "Release signed registry " + ((last?.revision ?? 0) + 1));
   git("push", "origin", "HEAD:main");

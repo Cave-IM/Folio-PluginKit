@@ -45,6 +45,11 @@ const validate = new Ajv({ allErrors: true }).compile(
 );
 export function check(m: any) {
   assert(validate(m), JSON.stringify(validate.errors));
+  const { minimumPluginAPI, maximumPluginAPI } = m as any;
+  assert(
+    maximumPluginAPI === undefined || maximumPluginAPI >= minimumPluginAPI,
+    "invalid API range",
+  );
   assert(!(m as any).dependencies.includes((m as any).id));
 }
 export function metadata(m: any) {
@@ -73,6 +78,10 @@ export function metadata(m: any) {
     dependencies,
     capabilities,
     nsfw,
+    ...(m.maximumPluginAPI !== undefined
+      ? { maximumPluginAPI: m.maximumPluginAPI }
+      : {}),
+    ...(m.minimumAppVersion ? { minimumAppVersion: m.minimumAppVersion } : {}),
     systemImage: systemImage ?? "puzzlepiece",
     author: { name: m.author.name },
     permissions: { network: m.permissions.network },

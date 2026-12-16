@@ -3,7 +3,8 @@ import Layout from "../Layout.astro";
 import Mark from "../Mark.astro";
 import Reveal from "../Reveal.astro";
 import PluginText from "../PluginText.astro";
-import { repo, base, art, label } from "../catalog";
+import Versions from "../Versions.astro";
+import { repo, base, art, label, revoked, requirement } from "../catalog";
 export function getStaticPaths() {
   return repo.plugins.map((p) => ({ params: { id: p.id }, props: { p } }));
 }
@@ -66,25 +67,27 @@ const description = p.description.replace(/^# .*\n/, "").trim();
           {history.length > 0 && (
             <section>
               <h2>历史版本</h2>
-              {history.map((x) => (
-                <p>
-                  <a href={x.packageURL}>v{x.version}</a>
-                </p>
-              ))}
+              <Versions id={p.id} historyOnly />
             </section>
           )}
         </article>
       </div>
       <aside>
         <div class="panel">
-          <div class="actions">
-            <a class="primary" href={p.packageURL}>
-              <i class="ti ti-download"></i>下载插件
-            </a>
-            <button data-copy={p.packageURL}>
-              <i class="ti ti-copy"></i>复制安装地址
-            </button>
-          </div>
+          {revoked(p) ? (
+            <strong>已吊销，无法安装</strong>
+          ) : (
+            <div class="actions">
+              <a class="primary" href={p.packageURL}>
+                <i class="ti ti-download"></i>下载插件
+              </a>
+              <button data-copy={p.packageURL}>
+                <i class="ti ti-copy"></i>复制安装地址
+              </button>
+            </div>
+          )}
+          <small>{requirement(p)}</small>
+          {p.publishedAt && <small>发布于 {p.publishedAt.slice(0, 10)}</small>}
           <small>.folio · {(p.size / 1024).toFixed(1)} KB</small>
           <h3>
             <i class="ti ti-world"></i> 网络权限
@@ -97,7 +100,7 @@ const description = p.description.replace(/^# .*\n/, "").trim();
               <i class="ti ti-shield-check"></i> 官方签名已验证
             </summary>
             <p>Ed25519 公钥指纹</p>
-            <code>{repo.keyId}</code>
+            <code>{p.signingKeyId ?? repo.keyId}</code>
             <p>SHA-256</p>
             <code>{p.sha256}</code>
           </details>
