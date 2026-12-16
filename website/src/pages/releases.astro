@@ -7,21 +7,17 @@ import { base, repo } from "../catalog";
 <Layout title="版本记录">
   <article>
     <h1>版本记录</h1>
-    {[...repo.plugins, ...repo.history].map((p) => {
-      const Section = p.nsfw ? "details" : "div";
-      return (
-        <Section class="record">
-          {p.nsfw && <summary>含敏感内容，点击查看</summary>}
-          <div class="release">
-            <Mark p={p} />
-            <a href={base + p.id + "/"}>{p.name}</a>
-            <code>v{p.version}</code>
-            <a href={p.packageURL} aria-label={"下载 " + p.name}>
-              <i class="ti ti-download"></i>
-            </a>
-          </div>
-        </Section>
-      );
-    })}
+    {[...repo.plugins, ...repo.history].map((p) => (
+      <div class="record">
+        <div class="release">
+          <Mark p={p} />
+          <a href={base + p.id + "/"}>{p.name}</a>
+          <code>v{p.version}</code>
+          <a href={p.packageURL} aria-label={"下载 " + p.name}>
+            <i class="ti ti-download"></i>
+          </a>
+        </div>
+      </div>
+    ))}
   </article>
 </Layout>

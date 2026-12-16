@@ -1,0 +1,62 @@
+---
+const { sensitive } = Astro.props;
+---
+
+{sensitive ? (
+  <div class="masked">
+    <div inert>
+      <slot />
+    </div>
+    <button type="button" aria-label="显示这项敏感内容">
+      <span>
+        <i class="ti ti-eye-off" aria-hidden="true"></i>点击查看
+      </span>
+    </button>
+  </div>
+) : (
+  <slot />
+)}
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    ".masked > button",
+  )) {
+    button.onclick = () => {
+      const content = button.previousElementSibling as HTMLElement;
+      content.inert = false;
+      button.remove();
+    };
+  }
+</script>
+
+<style>
+  .masked {
+    position: relative;
+    overflow: hidden;
+    border-radius: 10px;
+  }
+  .masked > div[inert] {
+    filter: blur(9px);
+    min-height: 48px;
+  }
+  button {
+    position: absolute;
+    inset: 0;
+    background: #12162430;
+    display: grid;
+    place-items: center;
+  }
+  span {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 13px;
+    color: white;
+    background: #101421cf;
+  }
+  button:focus-visible {
+    outline-offset: -3px;
+  }
+</style>

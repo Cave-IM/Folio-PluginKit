@@ -1,0 +1,20 @@
+---
+import Reveal from "./Reveal.astro";
+import { markdown } from "./catalog";
+const { text } = Astro.props;
+// Markers occupy their own lines. An unclosed block stays masked to the end.
+const blocks = text.split(/^<!-- nsfw -->[ \t]*\r?$/im);
+---
+
+{blocks.map((block: string, index: number) => {
+  if (!index) return <div set:html={markdown(block)} />;
+  const [sensitive, rest] = block.split(/^<!-- \/nsfw -->[ \t]*\r?$/im);
+  return (
+    <>
+      <Reveal sensitive={true}>
+        <div set:html={markdown(sensitive)} />
+      </Reveal>
+      {rest && <div set:html={markdown(rest)} />}
+    </>
+  );
+})}

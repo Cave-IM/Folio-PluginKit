@@ -558,9 +558,6 @@ pre {
   grid-template-columns: minmax(0, 1fr) 340px;
   gap: 24px;
 }
-.product > summary {
-  margin-bottom: 16px;
-}
 summary {
   cursor: pointer;
 }
@@ -611,7 +608,11 @@ summary {
   gap: 12px;
   overflow: auto;
 }
+.shots > * {
+  flex: none;
+}
 .shots img {
+  display: block;
   max-height: 400px;
   max-width: 70vw;
 }
@@ -621,10 +622,6 @@ summary {
 .record {
   margin-top: 14px;
   padding-top: 0;
-}
-.record summary {
-  padding-top: 14px;
-  color: var(--text);
 }
 @media (max-width: 1040px) {
   .wrap {
