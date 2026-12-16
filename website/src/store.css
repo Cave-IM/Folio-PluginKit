@@ -58,7 +58,6 @@ input {
 }
 button,
 a,
-.toggle,
 input {
   transition:
     background 0.2s,
@@ -96,7 +95,7 @@ nav,
 .toolbar,
 .tabs,
 .tabs button,
-.toggle,
+.nsfw,
 .search,
 .identity,
 .publisher,
@@ -123,8 +122,7 @@ nav > a {
 }
 nav [aria-current],
 nav a:hover,
-button:hover,
-.toggle:hover {
+button:hover {
   color: var(--ink);
 }
 nav [aria-current]:after {
@@ -281,36 +279,52 @@ h1 {
   color: var(--accent);
   background: var(--wash);
 }
-.toggle {
+.nsfw {
   margin-left: auto;
+  height: 40px;
+  padding: 0 12px;
+  font-size: 13px;
+  font-weight: 600;
+  border-radius: 10px;
+  border: 1px solid var(--line);
   color: var(--text);
-  font-size: 14px;
-  cursor: pointer;
 }
-.toggle input {
-  appearance: none;
-  cursor: pointer;
-  margin: 0;
-  width: 34px;
-  height: 20px;
-  background: #838da959;
+.nsfw:hover {
+  background: var(--pill);
+}
+.nsfw[aria-pressed="true"] {
+  background: #ffbf77;
+  color: #462000;
+}
+#nsfw-dialog {
+  width: min(400px, 90vw);
+  padding: 24px;
   border-radius: 22px;
-  padding: 3px;
+  border: 1px solid var(--line);
+  background: var(--paper);
+  color: var(--ink);
+  box-shadow: 0 24px 80px #0004;
 }
-.toggle input:before {
-  display: block;
-  content: "";
-  height: 14px;
-  width: 14px;
-  background: white;
-  border-radius: 50%;
-  transition: transform 0.2s;
+#nsfw-dialog::backdrop {
+  background: #05091c88;
+  backdrop-filter: blur(6px);
 }
-.toggle input:checked {
-  background: #3677fb;
+#nsfw-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 20px;
 }
-.toggle input:checked:before {
-  transform: translateX(14px);
+#nsfw-title i {
+  color: #ef9221;
+}
+#nsfw-description {
+  margin: 16px 0 24px;
+  color: var(--text);
+}
+#nsfw-dialog button {
+  flex: 1;
+  padding: 0 8px;
 }
 .search {
   border: 1px solid var(--line);
@@ -737,13 +751,13 @@ summary {
     gap: 14px 4px;
     margin-bottom: 16px;
   }
-  .toggle {
+  .nsfw {
+    height: 34px;
+    padding: 0 8px;
     font-size: 12px;
     gap: 5px;
   }
-  .toggle input {
-    zoom: 0.9;
-  }
+
   .grid {
     grid-template-columns: 1fr;
   }
@@ -816,8 +830,8 @@ summary {
   .tools a {
     display: none;
   }
-  .toggle {
-    margin-left: 0;
+  .nsfw {
+    padding: 0 4px;
   }
   .intro .actions > * {
     padding: 0 7px;

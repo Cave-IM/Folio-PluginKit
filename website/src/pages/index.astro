@@ -20,7 +20,11 @@ const categories = [
       />
       <div class="intro">
         <h1>Folio 插件商店</h1>
-        <p>发现在线片库与刮削源，<wbr />丰富你的私人影院。</p>
+        <p>
+          发现在线片库与刮削源，
+          <wbr />
+          丰富你的私人影院。
+        </p>
         <div class="actions">
           <button class="primary" data-copy={repo.repository}>
             <i class="ti ti-copy"></i>复制官方仓库地址
@@ -42,10 +46,36 @@ const categories = [
           </button>
         ))}
       </div>
-      <label class="toggle">
-        <input type="checkbox" />
-        显示敏感内容
-      </label>
+      <button
+        type="button"
+        class="nsfw"
+        aria-pressed="false"
+        aria-haspopup="dialog"
+        aria-controls="nsfw-dialog"
+        title="显示敏感内容"
+      >
+        <i class="ti ti-eye-off" aria-hidden="true"></i>NSFW
+      </button>
+      <dialog
+        id="nsfw-dialog"
+        aria-labelledby="nsfw-title"
+        aria-describedby="nsfw-description"
+      >
+        <h2 id="nsfw-title">
+          <i class="ti ti-alert-triangle" aria-hidden="true"></i>NSFW 内容提示
+        </h2>
+        <p id="nsfw-description">
+          部分插件含有成人内容，不适合在公共场合浏览。确认要显示这些插件吗？
+        </p>
+        <div class="actions">
+          <button type="button" autofocus id="cancel">
+            取消
+          </button>
+          <button type="button" class="primary" id="confirm">
+            确认显示
+          </button>
+        </div>
+      </dialog>
       <label class="search">
         <i class="ti ti-search"></i>
         <input
@@ -93,8 +123,9 @@ const categories = [
   <script>
     let kind = "";
     const search = document.querySelector<HTMLInputElement>("[type=search]")!;
-    const sensitive =
-      document.querySelector<HTMLInputElement>("[type=checkbox]")!;
+    const nsfw = document.querySelector<HTMLButtonElement>(".nsfw")!;
+    const dialog = document.querySelector<HTMLDialogElement>("#nsfw-dialog")!;
+    let showSensitive = false;
     const filters =
       document.querySelectorAll<HTMLButtonElement>("[data-filter]");
     function filter() {
@@ -102,7 +133,7 @@ const categories = [
       const query = search.value.trim().toLowerCase();
       for (const card of document.querySelectorAll<HTMLElement>(".card")) {
         const matches = !kind || kind === card.dataset.kind;
-        const allowed = sensitive.checked || card.dataset.sensitive === "0";
+        const allowed = showSensitive || card.dataset.sensitive === "0";
         card.hidden = !(
           matches &&
           allowed &&
@@ -120,7 +151,26 @@ const categories = [
         );
         filter();
       };
-    search.oninput = sensitive.onchange = filter;
+    function setSensitive(visible: boolean) {
+      showSensitive = visible;
+      nsfw.setAttribute("aria-pressed", String(visible));
+      nsfw.title = visible ? "隐藏敏感内容" : "显示敏感内容";
+      nsfw.querySelector("i")!.className = visible
+        ? "ti ti-eye"
+        : "ti ti-eye-off";
+      filter();
+    }
+    nsfw.onclick = () => {
+      if (showSensitive) setSensitive(false);
+      else dialog.showModal();
+    };
+    dialog.querySelector<HTMLButtonElement>("#cancel")!.onclick = () =>
+      dialog.close();
+    dialog.querySelector<HTMLButtonElement>("#confirm")!.onclick = () => {
+      dialog.close();
+      setSensitive(true);
+    };
+    search.oninput = filter;
     window.addEventListener("pageshow", filter);
   </script>
 </Layout>
