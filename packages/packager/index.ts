@@ -82,6 +82,10 @@ export function metadata(m: any) {
       ? { maximumPluginAPI: m.maximumPluginAPI }
       : {}),
     ...(m.minimumAppVersion ? { minimumAppVersion: m.minimumAppVersion } : {}),
+    ...(Array.isArray(m.mediaCategories)
+      ? { mediaCategories: m.mediaCategories }
+      : {}),
+    ...(m.mediaKind ? { mediaKind: m.mediaKind } : {}),
     systemImage: systemImage ?? "puzzlepiece",
     author: { name: m.author.name },
     permissions: { network: m.permissions.network },
