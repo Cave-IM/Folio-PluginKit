@@ -3,10 +3,11 @@ import crypto from "node:crypto";
 import { marked } from "marked";
 import sanitize from "sanitize-html";
 const read = (name: string) => fs.readFileSync("../" + name);
-const key = Buffer.from(
-  JSON.parse(read("keys.json").toString()).signing,
-  "base64",
-);
+const defaultKey = JSON.parse(read("keys.json").toString()).signing;
+const key = Buffer.from(process.env.FOLIO_PUBLIC_KEY || defaultKey, "base64");
+export const official =
+  crypto.createHash("sha256").update(key).digest("hex") ===
+  "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b";
 const data = read("registry/repo.json");
 const publicKey = crypto.createPublicKey({
   format: "der",
@@ -16,6 +17,29 @@ const publicKey = crypto.createPublicKey({
 if (!crypto.verify(null, data, publicKey, read("registry/repo.sig")))
   throw Error("Invalid registry");
 export const repo = JSON.parse(data.toString());
+const registry = new URL(repo.repository);
+if (
+  repo.signingPublicKey !== key.toString("base64") ||
+  repo.keyId !== crypto.createHash("sha256").update(key).digest("hex") ||
+  registry.protocol !== "https:" ||
+  registry.username ||
+  registry.password ||
+  registry.search ||
+  registry.hash ||
+  !registry.pathname.endsWith("/repo.json")
+)
+  throw Error("Invalid publisher or registry URL");
+export const packageURL = (p: { packageURL: string }) => {
+  const url = new URL(p.packageURL, registry);
+  if (
+    url.origin !== registry.origin ||
+    url.username ||
+    url.password ||
+    url.hash
+  )
+    throw Error("Invalid package URL");
+  return url.href;
+};
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
 export const git = "https://code.cave.im/cave/Folio-PluginKit";
 export const markdown = (s: string) =>
@@ -32,13 +56,7 @@ export const docs = fs
     };
   });
 export const art = (p: any, file: string) =>
-  git +
-  "/raw/branch/main/registry/assets/" +
-  p.id +
-  "-" +
-  p.version +
-  "/" +
-  file;
+  new URL("assets/", registry).href + p.id + "-" + p.version + "/" + file;
 export const label = (p: any) => (p.kind === "feed" ? "在线片库" : "刮削源");
 
 export const revoked = (p: any) =>

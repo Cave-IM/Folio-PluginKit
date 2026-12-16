@@ -1,7 +1,7 @@
 ---
 import Layout from "../Layout.astro";
 import Mark from "../Mark.astro";
-import { base, repo, label } from "../catalog";
+import { base, repo, label, official } from "../catalog";
 const categories = [
   ["", "全部插件", "layout-grid"],
   ["feed", "在线片库", "movie"],
@@ -27,7 +27,8 @@ const categories = [
         </p>
         <div class="actions">
           <button class="primary" data-copy={repo.repository}>
-            <i class="ti ti-copy"></i>复制官方仓库地址
+            <i class="ti ti-copy"></i>
+            {official ? "复制官方仓库地址" : "复制仓库地址"}
           </button>
           <a href={base + "docs/"}>
             <i class="ti ti-book"></i>开发文档
@@ -100,10 +101,12 @@ const categories = [
               <h2>{p.name}</h2>
               <span class="publisher">
                 {p.author.name}
-                <i
-                  class="ti ti-rosette-discount-check"
-                  title="官方签名已验证"
-                ></i>
+                {official && (
+                  <i
+                    class="ti ti-rosette-discount-check"
+                    title="官方签名已验证"
+                  ></i>
+                )}
               </span>
             </div>
             <i class="ti ti-arrow-up-right corner"></i>
@@ -111,7 +114,7 @@ const categories = [
           <p>{p.summary}</p>
           <div class="meta">
             <span>{label(p)}</span>
-            <code>v{p.version}</code>
+            <code>{p.version}</code>
           </div>
         </a>
       ))}

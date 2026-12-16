@@ -1,5 +1,5 @@
 ---
-import { repo, revoked, requirement } from "./catalog";
+import { repo, revoked, requirement, packageURL } from "./catalog";
 const { id, historyOnly = false } = Astro.props;
 const versions = [...(historyOnly ? [] : repo.plugins), ...repo.history]
   .filter((p) => p.id === id)
@@ -9,7 +9,7 @@ const versions = [...(historyOnly ? [] : repo.plugins), ...repo.history]
 {versions.map((p) => (
   <div class="release">
     <div>
-      <code>v{p.version}</code>
+      <code>{p.version}</code>
       {p.publishedAt && (
         <time datetime={p.publishedAt}>{p.publishedAt.slice(0, 10)}</time>
       )}
@@ -18,7 +18,7 @@ const versions = [...(historyOnly ? [] : repo.plugins), ...repo.history]
     {revoked(p) ? (
       <strong>已吊销</strong>
     ) : (
-      <a href={p.packageURL} aria-label={"下载 " + p.name + " v" + p.version}>
+      <a href={packageURL(p)} aria-label={"下载 " + p.name + " " + p.version}>
         <i class="ti ti-download"></i>
       </a>
     )}

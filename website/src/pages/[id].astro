@@ -4,7 +4,16 @@ import Mark from "../Mark.astro";
 import Reveal from "../Reveal.astro";
 import PluginText from "../PluginText.astro";
 import Versions from "../Versions.astro";
-import { repo, base, art, label, revoked, requirement } from "../catalog";
+import {
+  repo,
+  base,
+  art,
+  label,
+  revoked,
+  requirement,
+  official,
+  packageURL,
+} from "../catalog";
 export function getStaticPaths() {
   return repo.plugins.map((p) => ({ params: { id: p.id }, props: { p } }));
 }
@@ -27,8 +36,8 @@ const description = p.description.replace(/^# .*\n/, "").trim();
         <h1>{p.name}</h1>
         <div class="publisher">
           {p.author.name}
-          <i class="ti ti-rosette-discount-check"></i> · {label(p)} · v
-          {p.version}
+          {official && <i class="ti ti-rosette-discount-check"></i>} ·{" "}
+          {label(p)} ·{p.version}
         </div>
       </div>
     </section>
@@ -77,14 +86,29 @@ const description = p.description.replace(/^# .*\n/, "").trim();
           {revoked(p) ? (
             <strong>已吊销，无法安装</strong>
           ) : (
-            <div class="actions">
-              <a class="primary" href={p.packageURL}>
-                <i class="ti ti-download"></i>下载插件
-              </a>
-              <button data-copy={p.packageURL}>
-                <i class="ti ti-copy"></i>复制安装地址
-              </button>
-            </div>
+            <>
+              <div class="actions install">
+                <a
+                  class="primary"
+                  data-install={p.id}
+                  data-repo={repo.repository}
+                  data-base={base}
+                  href={packageURL(p)}
+                >
+                  <i class="ti ti-device-mobile"></i>在 Folio 中安装
+                </a>
+                <a href={packageURL(p)}>
+                  <i class="ti ti-download"></i>下载插件包
+                </a>
+                <button data-copy={packageURL(p)}>
+                  <i class="ti ti-copy"></i>复制安装地址
+                </button>
+              </div>
+              <p id="fallback" role="status" hidden>
+                未打开 Folio？请先安装或更新
+                App，再复制安装地址，粘贴到「添加插件」中。
+              </p>
+            </>
           )}
           <small>{requirement(p)}</small>
           {p.publishedAt && <small>发布于 {p.publishedAt.slice(0, 10)}</small>}
@@ -97,7 +121,8 @@ const description = p.description.replace(/^# .*\n/, "").trim();
             : "无"}
           <details>
             <summary>
-              <i class="ti ti-shield-check"></i> 官方签名已验证
+              <i class="ti ti-shield-check"></i>{" "}
+              {official ? "官方签名已验证" : "发布者签名已验证"}
             </summary>
             <p>Ed25519 公钥指纹</p>
             <code>{p.signingKeyId ?? repo.keyId}</code>
@@ -109,3 +134,50 @@ const description = p.description.replace(/^# .*\n/, "").trim();
     </div>
   </div>
 </Layout>
+
+<script>
+  const button = document.querySelector<HTMLAnchorElement>("[data-install]");
+  const fallback = document.querySelector<HTMLElement>("#fallback");
+  if (button && fallback) {
+    const { install, repo, base } = button.dataset;
+    const link = new URL("folio://plugins/install");
+    link.searchParams.set("id", install!);
+    link.searchParams.set("repo", repo!);
+    link.searchParams.set("store", new URL(base!, location.origin).href);
+    button.href = link.href;
+    let timer: number;
+    function reset() {
+      clearTimeout(timer);
+      fallback!.hidden = true;
+    }
+    button.addEventListener("click", () => {
+      reset();
+      timer = window.setTimeout(() => {
+        if (!document.hidden) fallback.hidden = false;
+      }, 1800);
+    });
+    window.addEventListener("pagehide", reset);
+    document.addEventListener("visibilitychange", reset);
+  }
+</script>
+
+<style>
+  .panel .install {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+  .panel .install > * {
+    padding: 0 4px;
+    font-size: 13px;
+  }
+  .panel .install .primary {
+    grid-column: 1 / -1;
+    font-size: 16px;
+  }
+  #fallback {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+  }
+</style>
