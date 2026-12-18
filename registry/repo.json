@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://code.cave.im/cave/Folio-PluginKit/raw/branch/main/registry/repo.json",
-  "revision": 6,
+  "revision": 7,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -1206,5 +1206,6 @@
       "publishedAt": "2026-12-15T13:42:22Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }
-  ]
+  ],
+  "migrateTo": "https://cave.im/plugins/registry/repo.json"
 }
