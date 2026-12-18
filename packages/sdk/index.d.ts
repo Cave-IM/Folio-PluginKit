@@ -27,9 +27,31 @@ export type ActorProfile = {
   mediaCategory?: string;
   [key: string]: unknown;
 };
+export type FeedCategory = {
+  id: string;
+  title: string;
+  mediaCategory?: string;
+  group?: string;
+  supportsFiltering?: boolean;
+  filterGroups?: {
+    id: string;
+    title: string;
+    defaultValue?: string;
+    options: { id: string; title: string }[];
+  }[];
+  /** 是否在二级分类/筛选页面底部显示悬浮搜索栏（默认 false） */
+  supportsSearch?: boolean;
+  /** 可选：自定义底部搜索栏占位文案 */
+  searchPlaceholder?: string;
+  presentation?: string;
+  defaultRows?: number;
+  defaultItemsPerRow?: number;
+  systemImage?: string;
+};
 export type Settings = Record<string, string>;
 export interface Plugin {
-  getCategories?(settings: Settings): { id: string; title: string }[];
+  getCategories?(settings: Settings): FeedCategory[];
+  /** filters 中保留键 `__query` 为二级页面底部搜索框提交的搜索关键词 */
   getFeedItems?(
     id: string,
     page: number,
