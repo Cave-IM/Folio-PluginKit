@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 8,
+  "revision": 9,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -12,7 +12,7 @@
     {
       "id": "douban_hot",
       "name": "豆瓣热门",
-      "version": "1.3.5",
+      "version": "1.3.6",
       "kind": "feed",
       "runtime": "js",
       "summary": "热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示",
@@ -38,14 +38,14 @@
         ]
       },
       "description": "# 豆瓣热门\n\n热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示。\n\n安装并启用后，在影院中选择此在线片库。\n",
-      "changelog": "## 1.3.5\n\n为热门影视、多维筛选与榜单分类开启二级页面底部搜索框，并支持在当前筛选范围内多页扫描过滤。\n\n## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.3.6\n\n实现 getItemDetail 按豆瓣 subjectId 直查详情、演职员头像与剧照，解决热播电视剧按片名重搜丢失演员和剧照的问题。\n\n## 1.3.5\n\n为热门影视、多维筛选与榜单分类开启二级页面底部搜索框，并支持在当前筛选范围内多页扫描过滤。\n\n## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "6b2a2d6b636e6f95f86752af758cd761873a0846c2fa4471697434fd92638042",
-      "sha256": "a6d88d1c25358688d2aceaa20428a3eb474580175c1d8fbccfcb99cb7f1aefb8",
-      "size": 23797,
-      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.5.folio",
-      "publishedAt": "2026-12-18T02:35:50Z",
+      "sourceDigest": "dfc73325119526e441b8aca00dca4307b3f49502f13e1c13b295121792a41245",
+      "sha256": "9fcb31b2d7a3b8f75419c794d974694e844c509405ca7d3f348a9f3c6647e7a0",
+      "size": 29526,
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.6.folio",
+      "publishedAt": "2026-12-18T15:24:08Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -126,7 +126,7 @@
     {
       "id": "scraper_douban",
       "name": "豆瓣",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "kind": "scraper",
       "runtime": "js",
       "summary": "中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案",
@@ -149,14 +149,14 @@
         ]
       },
       "description": "# 豆瓣\n\n中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.0.7\n\n当 rexxar 搜索未命中新剧或待播剧集时，自动通过豆瓣 subject_suggest 接口兜底匹配，修复部分剧集无法刮削演员与剧照的问题。\n\n## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "087458e4a5fc79c22b3bfc78926d67129e2db03b87f46ec1051d255a05b60d1c",
-      "sha256": "dac59a53b4a407ebce2a131a06e643483d6ea0ab5af0d93621a82ddef072caaa",
-      "size": 26277,
-      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.6.folio",
-      "publishedAt": "2026-12-16T16:35:54Z",
+      "sourceDigest": "fe91ff8bf09c774adfc0267b4eeebfa9bc6361ed662a84f2a367d9220cb8c0f1",
+      "sha256": "b3ddbc18561ea86e758ab95628fc60d29e54e5d91b4ea3a2617c11c31210a72a",
+      "size": 28400,
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.7.folio",
+      "publishedAt": "2026-12-18T15:24:13Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -410,6 +410,81 @@
     }
   ],
   "history": [
+    {
+      "id": "douban_hot",
+      "name": "豆瓣热门",
+      "version": "1.3.5",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示",
+      "minimumPluginAPI": 2,
+      "dependencies": [
+        "scraper_tmdb",
+        "scraper_douban"
+      ],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "flame.fill",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣热门\n\n热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示。\n\n安装并启用后，在影院中选择此在线片库。\n",
+      "changelog": "## 1.3.5\n\n为热门影视、多维筛选与榜单分类开启二级页面底部搜索框，并支持在当前筛选范围内多页扫描过滤。\n\n## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "6b2a2d6b636e6f95f86752af758cd761873a0846c2fa4471697434fd92638042",
+      "sha256": "a6d88d1c25358688d2aceaa20428a3eb474580175c1d8fbccfcb99cb7f1aefb8",
+      "size": 23797,
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.5.folio",
+      "publishedAt": "2026-12-18T02:35:50Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "scraper_douban",
+      "name": "豆瓣",
+      "version": "1.0.6",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "star.bubble",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣\n\n中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "087458e4a5fc79c22b3bfc78926d67129e2db03b87f46ec1051d255a05b60d1c",
+      "sha256": "dac59a53b4a407ebce2a131a06e643483d6ea0ab5af0d93621a82ddef072caaa",
+      "size": 26277,
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.6.folio",
+      "publishedAt": "2026-12-16T16:35:54Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "douban_hot",
       "name": "豆瓣热门",
