@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://code.cave.im/cave/Folio-PluginKit/raw/branch/main/registry/repo.json",
-  "revision": 5,
+  "revision": 6,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -12,7 +12,7 @@
     {
       "id": "douban_hot",
       "name": "豆瓣热门",
-      "version": "1.3.4",
+      "version": "1.3.5",
       "kind": "feed",
       "runtime": "js",
       "summary": "热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示",
@@ -38,14 +38,14 @@
         ]
       },
       "description": "# 豆瓣热门\n\n热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示。\n\n安装并启用后，在影院中选择此在线片库。\n",
-      "changelog": "## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.3.5\n\n为热门影视、多维筛选与榜单分类开启二级页面底部搜索框，并支持在当前筛选范围内多页扫描过滤。\n\n## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "d0f5d75a4d2533b873dbf7aaa02d6dec6c4396afa4246396cb22810e1f7ca72e",
-      "sha256": "4b495fa50f0a4b57304e057da288475982205160e24d1898e18deb2dd1ecb305",
-      "size": 21211,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.4/douban_hot-1.3.4.folio",
-      "publishedAt": "2026-12-16T16:32:05Z",
+      "sourceDigest": "6b2a2d6b636e6f95f86752af758cd761873a0846c2fa4471697434fd92638042",
+      "sha256": "a6d88d1c25358688d2aceaa20428a3eb474580175c1d8fbccfcb99cb7f1aefb8",
+      "size": 23797,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.5/douban_hot-1.3.5.folio",
+      "publishedAt": "2026-12-18T02:35:50Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -410,6 +410,45 @@
     }
   ],
   "history": [
+    {
+      "id": "douban_hot",
+      "name": "豆瓣热门",
+      "version": "1.3.4",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示",
+      "minimumPluginAPI": 2,
+      "dependencies": [
+        "scraper_tmdb",
+        "scraper_douban"
+      ],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "flame.fill",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣热门\n\n热门电影/剧集/综艺、多维片库筛选及电影/电视剧口碑榜单，支持首页模块自选显示。\n\n安装并启用后，在影院中选择此在线片库。\n",
+      "changelog": "## 1.3.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.3.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "d0f5d75a4d2533b873dbf7aaa02d6dec6c4396afa4246396cb22810e1f7ca72e",
+      "sha256": "4b495fa50f0a4b57304e057da288475982205160e24d1898e18deb2dd1ecb305",
+      "size": 21211,
+      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.4/douban_hot-1.3.4.folio",
+      "publishedAt": "2026-12-16T16:32:05Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_douban",
       "name": "豆瓣",
