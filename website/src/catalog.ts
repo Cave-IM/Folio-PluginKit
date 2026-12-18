@@ -41,7 +41,7 @@ export const packageURL = (p: { packageURL: string }) => {
   return url.href;
 };
 export const base = import.meta.env.BASE_URL.replace(/\/?$/, "/");
-export const git = "https://code.cave.im/cave/Folio-PluginKit";
+export const git = "https://github.com/Cave-IM/Folio-PluginKit";
 export const markdown = (s: string) =>
   sanitize(marked.parse(s, { async: false }));
 export const docs = fs

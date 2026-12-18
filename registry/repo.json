@@ -1,8 +1,8 @@
 {
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
-  "repository": "https://code.cave.im/cave/Folio-PluginKit/raw/branch/main/registry/repo.json",
-  "revision": 6,
+  "repository": "https://cave.im/plugins/registry/repo.json",
+  "revision": 8,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -44,7 +44,7 @@
       "sourceDigest": "6b2a2d6b636e6f95f86752af758cd761873a0846c2fa4471697434fd92638042",
       "sha256": "a6d88d1c25358688d2aceaa20428a3eb474580175c1d8fbccfcb99cb7f1aefb8",
       "size": 23797,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.5/douban_hot-1.3.5.folio",
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.5.folio",
       "publishedAt": "2026-12-18T02:35:50Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -84,7 +84,7 @@
       "sourceDigest": "8434f422db51745c1b7c39f0736acc6acab0f1eb05ac84f0f911a1208e9b4a89",
       "sha256": "be5609df56f0b5e06237a2b2ca0563022da5b20205dd8e65449aa19439904c7d",
       "size": 45018,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fjable_discovery%2Fv1.3.9/jable_discovery-1.3.9.folio",
+      "packageURL": "https://cave.im/plugins/packages/jable_discovery/1.3.9.folio",
       "publishedAt": "2026-12-16T16:32:08Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -119,7 +119,7 @@
       "sourceDigest": "fa689d5e3f31c11c71c8a94ad9bec7b5c70878c552b500566756df588777c205",
       "sha256": "c47b4a0ee08dca4fc66afc0cb971c6b0002a412b5e3f76edb42c73a24c0384f7",
       "size": 11224,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_avbase%2Fv1.0.3/scraper_avbase-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:11Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -155,7 +155,7 @@
       "sourceDigest": "087458e4a5fc79c22b3bfc78926d67129e2db03b87f46ec1051d255a05b60d1c",
       "sha256": "dac59a53b4a407ebce2a131a06e643483d6ea0ab5af0d93621a82ddef072caaa",
       "size": 26277,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_douban%2Fv1.0.6/scraper_douban-1.0.6.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.6.folio",
       "publishedAt": "2026-12-16T16:35:54Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -191,7 +191,7 @@
       "sourceDigest": "442ec52e68737b8617ab91ba81f09428b83c6f3e068ac5c81e8663769d1e9883",
       "sha256": "7e0c10baf555e2d421bcbd6d5a26f1d9ee0cd8cd243047c468a07ef8c1f1d87e",
       "size": 4937,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fanza%2Fv1.0.3/scraper_fanza-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fanza/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:16Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -226,7 +226,7 @@
       "sourceDigest": "58b7a27ecf5519773984786ddc058cbccc898dc1636c3f95d6aa4d8703f7c413",
       "sha256": "e18008896b1674094260a9818955490c08c80372dc4dd77e49dc280f50cf770e",
       "size": 4190,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fc2%2Fv1.0.3/scraper_fc2-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fc2/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:19Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -261,7 +261,7 @@
       "sourceDigest": "b26d619bd0e5c2960610fdee359eb538aefe6c8fe4182638ce6b781147b4a9ca",
       "sha256": "44f5307709225b8e90a7fcce5e97350e709e8cf8d43909ade8a8752ce7b79163",
       "size": 4132,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_jav321%2Fv1.0.3/scraper_jav321-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_jav321/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:22Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -296,7 +296,7 @@
       "sourceDigest": "34f8e97d7b2840f9b3f54954c1bdcb99740ad76f024118f50006886c2f969a7b",
       "sha256": "a02d24a748b4fbf68c0841171a685bf26f9f10e2a6584f02737c364ffaa60b20",
       "size": 4890,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javbus%2Fv1.0.3/scraper_javbus-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:25Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -331,7 +331,7 @@
       "sourceDigest": "c3903769c6a12d53842207ca0bdc6ff3a9026045777669a643e1ee7a6304ae60",
       "sha256": "2d0e7fa416330097bdfd2d149c9b818f28a04f47be0f4b6575e4369d7b6a0071",
       "size": 5373,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javdb%2Fv1.0.3/scraper_javdb-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:27Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -366,7 +366,7 @@
       "sourceDigest": "22a73b92a39a759470b6bad6db2a64a540cd49035fbed5ca4e8b3325a06020db",
       "sha256": "f34f4210d51ba2eacdaf95cfdd9cf528730a38ede4b6292635d97895c2720bb1",
       "size": 3762,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_sukebei%2Fv1.0.3/scraper_sukebei-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_sukebei/1.0.3.folio",
       "publishedAt": "2026-12-16T16:32:30Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -404,7 +404,7 @@
       "sourceDigest": "5f29742ede5a613d578e14a076266689a21875aae85407198379c8840bca84e1",
       "sha256": "da09a7eb09da1ae01674013252e90875cbe45cbe3beafd18d906737416d3e68c",
       "size": 14638,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_tmdb%2Fv1.2.3/scraper_tmdb-1.2.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.3.folio",
       "publishedAt": "2026-12-16T16:32:33Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }
@@ -445,7 +445,7 @@
       "sourceDigest": "d0f5d75a4d2533b873dbf7aaa02d6dec6c4396afa4246396cb22810e1f7ca72e",
       "sha256": "4b495fa50f0a4b57304e057da288475982205160e24d1898e18deb2dd1ecb305",
       "size": 21211,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.4/douban_hot-1.3.4.folio",
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.4.folio",
       "publishedAt": "2026-12-16T16:32:05Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -481,7 +481,7 @@
       "sourceDigest": "aefe9540cdc4e794bcd9cadc40c38ed143b61a9692ede0e2698dbb9fab985a51",
       "sha256": "38c940184bfb69f9bd20c186a6a5ccc358d5f1707b8f766071808dcdd90e8f73",
       "size": 26088,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_douban%2Fv1.0.5/scraper_douban-1.0.5.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.5.folio",
       "publishedAt": "2026-12-16T16:32:13Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -518,7 +518,7 @@
       "sourceDigest": "77d971e83586cb61a61d539aa3df85dd916339a54c38d693bc632361fcb4eb34",
       "sha256": "4851ebcef0afe2a7616f80d89ff0a30fdf04e2f121b9e7cd74d96f5f15f8ccba",
       "size": 44966,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fjable_discovery%2Fv1.3.8/jable_discovery-1.3.8.folio",
+      "packageURL": "https://cave.im/plugins/packages/jable_discovery/1.3.8.folio",
       "publishedAt": "2026-12-16T12:59:23Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -554,7 +554,7 @@
       "sourceDigest": "14de29237eff6bc7b38a90e07e8ad8dcde41a33c430922f1307ebd0f9f8de85d",
       "sha256": "2ce0acb5eab723d83ede468793a7600c76e0bdc1b4701d7cef52ed25c8f0ea4b",
       "size": 21151,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.3/douban_hot-1.3.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.3.folio",
       "publishedAt": "2026-12-16T12:59:20Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -589,7 +589,7 @@
       "sourceDigest": "56dd1d714bab99ca58f8ebf5efece309f77d9f88ff3a92240ec20a74959bdd60",
       "sha256": "bee9097fd6721b3be36903a8508be39629f22fda816b7ec01bf3ef8af61e48ce",
       "size": 9714,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_tmdb%2Fv1.2.2/scraper_tmdb-1.2.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.2.folio",
       "publishedAt": "2026-12-16T12:59:51Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -622,7 +622,7 @@
       "sourceDigest": "231eb923e508948e00b17c0bbb28d322770b5077337f80f69c628693a8810e99",
       "sha256": "e3640c93c97b896fa7f40b4d301bf787c45a9e47f1697efce2957531325c012a",
       "size": 24859,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_douban%2Fv1.0.3/scraper_douban-1.0.3.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.3.folio",
       "publishedAt": "2026-12-16T12:59:30Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -654,7 +654,7 @@
       "sourceDigest": "b8fe412275fde94e9950bc47d3d1c05a9531e994235fb20ef88febd64fb14cd7",
       "sha256": "4887178d8830d7357c029251786b7ace673cfba8ed2aa94c384172da37b0964e",
       "size": 3710,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_sukebei%2Fv1.0.2/scraper_sukebei-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_sukebei/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:48Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -686,7 +686,7 @@
       "sourceDigest": "9a9a306154be46e58302d1f69e7585f23a25f0495ebbd249742d5b2345d0da7e",
       "sha256": "325ca302f36d4734eca38551768fa9aec92a1dbd32a55583aa801e72dc91cfef",
       "size": 5321,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javdb%2Fv1.0.2/scraper_javdb-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:45Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -718,7 +718,7 @@
       "sourceDigest": "abbe61c0f8ecc1a0f57214e275e45e3770823590cdf1336a9356f48fb0bfe30e",
       "sha256": "6a4f8213b44c35f6ef5d1fdbaf9b6c404385bbaca94ceed1835a412864751af4",
       "size": 4838,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javbus%2Fv1.0.2/scraper_javbus-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:42Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -750,7 +750,7 @@
       "sourceDigest": "f43361fdb36d86d7a9694228bebfe827cbf663705499252e1d79c06f6a27346b",
       "sha256": "5ffaed683c66e459c4651f8623ad2ce4f05367cba8d59458a3adad9ad461bf0a",
       "size": 4080,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_jav321%2Fv1.0.2/scraper_jav321-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_jav321/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:39Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -782,7 +782,7 @@
       "sourceDigest": "666be477112e70d5a23d82b60e94d6e98dfb91fd517c3193c645b98b8803a1b1",
       "sha256": "189039a9cf2b758bd20dffc642f837c257d22889ec43abfe2d039418bee678b4",
       "size": 4138,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fc2%2Fv1.0.2/scraper_fc2-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fc2/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:36Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -815,7 +815,7 @@
       "sourceDigest": "47ed910c93b0f34194fd440a452cc7cef98b482c8c86c49d6d723dd28fcb9c77",
       "sha256": "fdb849d45c271227d0e89ca548bff7df140a15e74999d62df9dffe11bc4f6a18",
       "size": 4885,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fanza%2Fv1.0.2/scraper_fanza-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fanza/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:33Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -847,7 +847,7 @@
       "sourceDigest": "e4864651456aaee15f5e0c13dfcb870fb749f6f33378265b136625cfb5a22da6",
       "sha256": "8b820090b29fafa00747056136dacaf332c5be53d4fb24330a52cc42d76f44c8",
       "size": 4933,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_avbase%2Fv1.0.2/scraper_avbase-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.2.folio",
       "publishedAt": "2026-12-16T12:59:27Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -883,7 +883,7 @@
       "sourceDigest": "a9922fefb4b4b170dc0737c6d2c51c48c0a8d9ae6911b62100b2ce20ecdf2a1e",
       "sha256": "c1808ce3d6e4f4e11aed6389586ef57c7ace26c7746032b7ddfb939c36fe72cc",
       "size": 44672,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fjable_discovery%2Fv1.3.7/jable_discovery-1.3.7.folio",
+      "packageURL": "https://cave.im/plugins/packages/jable_discovery/1.3.7.folio",
       "publishedAt": "2026-12-15T13:42:19Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -918,7 +918,7 @@
       "sourceDigest": "da275da5813913c9191796e1b7b7b3c6a6c6488a0e70d7fff20a1a3e67eedd0d",
       "sha256": "3d2daf4f9a3f254c0cc51be1ed5a61e4f8addef14857710fce4aa9279b7308a9",
       "size": 20862,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fdouban_hot%2Fv1.3.2/douban_hot-1.3.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/douban_hot/1.3.2.folio",
       "publishedAt": "2026-12-15T13:40:08Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -952,7 +952,7 @@
       "sourceDigest": "768e9a97bcc1ad43eaa4a104d1fbe0b94bb43263acb028d974940a7443af868b",
       "sha256": "6eb9ba1f72a9f3c0f1517c44312675b0ff5302904d2601174497a455ad3eeee8",
       "size": 9423,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_tmdb%2Fv1.2.1/scraper_tmdb-1.2.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.1.folio",
       "publishedAt": "2026-12-15T13:42:47Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -984,7 +984,7 @@
       "sourceDigest": "9a59a9ccd213a99a5806d5a2daf91bdcf0eb8cf046b1d8b277d862778c79909d",
       "sha256": "9e682d0188859c75b8c30549a9b1feb24d15c0a9c274bdf8922fa09683d7c8a5",
       "size": 24566,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_douban%2Fv1.0.2/scraper_douban-1.0.2.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.2.folio",
       "publishedAt": "2026-12-15T13:42:25Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1015,7 +1015,7 @@
       "sourceDigest": "ae37ff196a41209b7b49138d5093cd517cf57906718607f19db8eae9e10cd951",
       "sha256": "0dd7aa80e97fbcba71044d5eabcf3c20dba20cbf47b0d20fd18a5ec6dfc2eff9",
       "size": 3416,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_sukebei%2Fv1.0.1/scraper_sukebei-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_sukebei/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:44Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1046,7 +1046,7 @@
       "sourceDigest": "6f9daa8568f12a67ded0087f1dec8b58359f45535eeeb280ed280c846e46c9d3",
       "sha256": "ad4610098cf15bff316a0b6066819d6a6df6e92e8f425a6bd063487a30f90c6b",
       "size": 5029,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javdb%2Fv1.0.1/scraper_javdb-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:41Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1077,7 +1077,7 @@
       "sourceDigest": "16b51f962c413878519919f662147ae72801397b39e2b04e6db4d7ed57c864a0",
       "sha256": "d3146f9fab9adce941b7a9c23e0e86f6738d2be9c5cc5b29e3602bc4df068728",
       "size": 4545,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_javbus%2Fv1.0.1/scraper_javbus-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:37Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1108,7 +1108,7 @@
       "sourceDigest": "1741e2f642e5eb7c1e039bc17fee8653999959ab2fd3c1d3698d4670a71450f0",
       "sha256": "5ffac2abe7f4e60bd08aca6974f517efa8a8a383afefe268ed57a70efc055cc1",
       "size": 3787,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_jav321%2Fv1.0.1/scraper_jav321-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_jav321/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:34Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1139,7 +1139,7 @@
       "sourceDigest": "9f01b16e8b4ca1301b401df373da1a36188213b72841584972c197a45fcbe46a",
       "sha256": "9d11b2fee93ab654654302954390b32e70aac534303b48a5ada7a90483fab62f",
       "size": 3848,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fc2%2Fv1.0.1/scraper_fc2-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fc2/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:31Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1171,7 +1171,7 @@
       "sourceDigest": "46e8680b9088e7565c7c3bd16998d28141e302f86c83768176ab852cfca73fb6",
       "sha256": "7cfcb6bd1d77cb5fe0df5e001da297d668e2dcf2fdcd61f977b229d61fde261d",
       "size": 4593,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_fanza%2Fv1.0.1/scraper_fanza-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_fanza/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:27Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
@@ -1202,7 +1202,7 @@
       "sourceDigest": "00824037e793d82631aa338be393e623bb43522e06e661e598540070c0521c99",
       "sha256": "3e9b409ce144f50d8e8a886ab4155bfd48ba0745a8a5e2f017354f657fe39728",
       "size": 4640,
-      "packageURL": "https://code.cave.im/cave/Folio-PluginKit/releases/download/plugin%2Fscraper_avbase%2Fv1.0.1/scraper_avbase-1.0.1.folio",
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.1.folio",
       "publishedAt": "2026-12-15T13:42:22Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }

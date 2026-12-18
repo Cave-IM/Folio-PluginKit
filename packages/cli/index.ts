@@ -21,7 +21,7 @@ import {
   json,
   registry,
 } from "../verifier/index.ts";
-import { publish } from "./publish.ts";
+import { publish, changedPlugins } from "./publish.ts";
 const [cmd, arg, flag, kind] = process.argv.slice(2);
 const root = path.resolve(import.meta.dirname, "../.."),
   out = path.resolve("dist");
@@ -95,6 +95,12 @@ switch (cmd) {
       );
     }
     generate(dest, entries, (previous?.revision ?? 0) + 1, previous);
+    break;
+  }
+  case "check-release": {
+    const releases = registry(path.resolve(arg, "registry"));
+    const list = prepare(directory, out, undefined, "test");
+    console.log("Changed plugins:", changedPlugins(list, releases).join(", "));
     break;
   }
   case "publish":

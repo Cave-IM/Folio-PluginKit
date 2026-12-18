@@ -6,4 +6,4 @@
 
 ## 版本历史
 
-publish 和 registry build 都会保留签名索引中的历史版本。相同 ID 和版本必须沿用原包，重新构建需提高版本号。保留已发布的独立 Release、附件与镜像。吊销时在签名策略 revoked 中加入包的 SHA-256 或签名公钥指纹。已吊销的摘要会持续保留。
+publish 和 registry build 都会保留签名索引中的历史版本。相同 ID 和版本必须沿用原包，重新构建需提高版本号。保留已发布的独立 Release 和附件。GitHub Releases 归档每个版本，Workers 从匿名下载的附件生成同源分发目录。发布后运行 node website/verify.mjs 核对线上索引及插件。吊销时在签名策略 revoked 中加入包的 SHA-256 或签名公钥指纹。已吊销的摘要会持续保留。

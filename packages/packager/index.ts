@@ -199,7 +199,12 @@ export function pack(
   assert(header.length <= 65536);
   const length = Buffer.alloc(4);
   length.writeUInt32BE(header.length);
-  const message = Buffer.concat([magic, length, header, seal(key, zip(files))]);
+  const payload = seal(key, zip(files));
+  assert(
+    isDeepStrictEqual(unpack(open(key, payload)), files),
+    "encrypted payload round trip failed",
+  );
+  const message = Buffer.concat([magic, length, header, payload]);
   assert(message.length + 64 <= 8388608);
   return Buffer.concat([message, c.sign(null, message, signer)]);
 }

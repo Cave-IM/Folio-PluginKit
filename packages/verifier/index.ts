@@ -14,8 +14,11 @@ import {
   compile,
   smoke,
 } from "../packager/index.ts";
-export const remote = "https://code.cave.im/cave/Folio-PluginKit";
-export const official = remote + "/raw/branch/main/registry/repo.json";
+export const remote = "https://github.com/Cave-IM/Folio-PluginKit";
+export const official = "https://cave.im/plugins/registry/repo.json";
+export function packageAddress(id: string, version: string) {
+  return "https://cave.im/plugins/packages/" + id + "/" + version + ".folio";
+}
 export const read = (file: string) => JSON.parse(fs.readFileSync(file, "utf8"));
 export function write(file: string, body: string | Buffer) {
   fs.mkdirSync(path.dirname(file), { recursive: true });
@@ -97,14 +100,7 @@ export function prepare(
       size: data.length,
       packageURL: process.env.FOLIO_PACKAGE_BASE
         ? new URL(stem + ".folio", process.env.FOLIO_PACKAGE_BASE).href
-        : remote +
-          "/releases/download/plugin/" +
-          m.id +
-          "/v" +
-          m.version +
-          "/" +
-          stem +
-          ".folio",
+        : packageAddress(m.id, m.version),
     };
     if (fs.existsSync(file))
       assert.equal(
