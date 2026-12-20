@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 12,
+  "revision": 13,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -91,7 +91,7 @@
     {
       "id": "scraper_avbase",
       "name": "AVBase",
-      "version": "1.0.6",
+      "version": "1.0.7",
       "kind": "scraper",
       "runtime": "js",
       "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
@@ -116,11 +116,11 @@
       "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "770b6f4c2bc49b5cf3f363ee6157877be64283d793349296a8c343448660eea7",
-      "sha256": "aa12cef7ba4393affafa0092bf7827b2fd1fe83052236ad1e5d27336895fe83d",
-      "size": 13303,
-      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.6.folio",
-      "publishedAt": "2026-12-20T16:36:23Z",
+      "sourceDigest": "6653f3f65f8da1f74125925a5d87bf1936074c4d384b2411823e782ba56ae033",
+      "sha256": "47cc0d12cab50cc3098f68aff306ed12fbc39eb75d452aee42804839390b14b3",
+      "size": 13331,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.7.folio",
+      "publishedAt": "2026-12-20T17:07:16Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -410,6 +410,41 @@
     }
   ],
   "history": [
+    {
+      "id": "scraper_avbase",
+      "name": "AVBase",
+      "version": "1.0.6",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "jav"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.avbase.net"
+        ]
+      },
+      "description": "# AVBase\n\nDMM / 作品番号、封面、女优百科与高清剧照。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "770b6f4c2bc49b5cf3f363ee6157877be64283d793349296a8c343448660eea7",
+      "sha256": "aa12cef7ba4393affafa0092bf7827b2fd1fe83052236ad1e5d27336895fe83d",
+      "size": 13303,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.6.folio",
+      "publishedAt": "2026-12-20T16:36:23Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
