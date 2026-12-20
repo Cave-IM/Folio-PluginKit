@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 11,
+  "revision": 12,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -91,7 +91,7 @@
     {
       "id": "scraper_avbase",
       "name": "AVBase",
-      "version": "1.0.5",
+      "version": "1.0.6",
       "kind": "scraper",
       "runtime": "js",
       "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
@@ -116,11 +116,11 @@
       "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "823a929b3b09dcf0b8a10f8faad154aa70f2e786111fe67103e5b86bf06cca0c",
-      "sha256": "9085f69309871b1ad6f5a495887226f8838cc51a6180b5a70145554da596c31b",
-      "size": 13359,
-      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.5.folio",
-      "publishedAt": "2026-12-20T16:31:19Z",
+      "sourceDigest": "770b6f4c2bc49b5cf3f363ee6157877be64283d793349296a8c343448660eea7",
+      "sha256": "aa12cef7ba4393affafa0092bf7827b2fd1fe83052236ad1e5d27336895fe83d",
+      "size": 13303,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.6.folio",
+      "publishedAt": "2026-12-20T16:36:23Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -373,6 +373,46 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
+      "version": "1.2.4",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "94c7e4a8f9074b048770ca0cbddec551df0d775cdcf3a1102059ea4968f1fe71",
+      "sha256": "0e4883db8fc5c689884342eab94ca5d8fc02d95090d3e0ed12be86d70c2b9496",
+      "size": 14611,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.4.folio",
+      "publishedAt": "2026-12-20T16:36:28Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    }
+  ],
+  "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
       "version": "1.2.3",
       "kind": "scraper",
       "runtime": "js",
@@ -407,9 +447,42 @@
       "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.3.folio",
       "publishedAt": "2026-12-16T16:32:33Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
-    }
-  ],
-  "history": [
+    },
+    {
+      "id": "scraper_avbase",
+      "name": "AVBase",
+      "version": "1.0.5",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "jav"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.avbase.net"
+        ]
+      },
+      "description": "# AVBase\n\nDMM / 作品番号、封面、女优百科与高清剧照。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "823a929b3b09dcf0b8a10f8faad154aa70f2e786111fe67103e5b86bf06cca0c",
+      "sha256": "9085f69309871b1ad6f5a495887226f8838cc51a6180b5a70145554da596c31b",
+      "size": 13359,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.5.folio",
+      "publishedAt": "2026-12-20T16:31:19Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_avbase",
       "name": "AVBase",
