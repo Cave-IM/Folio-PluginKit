@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 13,
+  "revision": 14,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -406,6 +406,46 @@
       "size": 14611,
       "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.4.folio",
       "publishedAt": "2026-12-20T16:36:28Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "tmdb_discovery",
+      "name": "TMDB 发现",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "浏览今日与本周趋势，按类型、地区、年份、评分和原始语言发现电影与剧集。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "featuredFeed"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.1.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB 发现\n\n在 Folio 1.1.0 及以上版本中添加在线片库，选择 TMDB 发现。与官方 TMDB 刮削共用 v3 API Key，首次使用可在插件设置中填写。支持官方 API 地址及简体中文等元数据语言。\n\n浏览今日与本周趋势、电影和剧集榜单。在电影筛选和剧集筛选中组合条件，或输入中文名、原名搜索。搜索期间暂停应用筛选条件。详情页列出已解锁片库中匹配的版本，正片来自自己的片库。\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.\n",
+      "changelog": "# 1.0.0\n\n新增电影和剧集趋势、榜单、组合筛选、搜索、详情及片库联动。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "427966d24eed0f6718dc268ca83fe2a21cddcd8aeb4c1942c915c4ee4fab97a9",
+      "sha256": "1b0f660af03a38278c7f93a35058bd5c2021523f4722b0de5f003e60c614833a",
+      "size": 16095,
+      "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.0.folio",
+      "publishedAt": "2026-12-22T15:27:25Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }
   ],
