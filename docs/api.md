@@ -12,3 +12,21 @@
 刮削源成对实现 `getRecommendations(query, settings)` 与 `getRecommendationDetail(item, settings)`。前者返回上述两个数组组成的对象，后者按卡片 ID 返回与 `getItemDetail` 相同的详情结构。请使用稳定且区分电影和剧集的 ID。无法确定作品时返回 null。
 
 `getHeroImages(query, settings)` 和推荐查询共用查询字段 title、isTV 和可选的 year、tmdbID、doubanID。图片返回 HTTPS 原图 url、width、height，并可提供 voteAverage、voteCount、poster。Folio 优先横图，按图片评分、票数和像素数降序选取，零票视为未评分。横图也用于剧照画廊。
+
+## 刮削源的可选能力
+
+在签名 Manifest 的 capabilities 中逐项声明同名导出。API 2 仍要求提供 scrape。宿主绑定来源，ID 在来源和媒体类型内唯一。未命中返回空集合或 null，鉴权失败和限流分别抛出 key、limit 错误。只请求已授权域名。
+
+- search(query, settings) 接收 keyword、page、limit 和可选 mediaCategory，返回 works、people 和可选 hasMore。每个作品包含 id、title 和 mediaCategory，人物包含 id 和 name。
+- getWork(ref, options, settings) 按 id 和 mediaCategory 查询，summary 为 true 时只返回摘要。externalIDs 是命名空间到字符串 ID 的映射。
+- getPerson(ref, settings) 按人物 id 查询，name 只用于展示。
+- getArtwork(query, settings) 沿用 HeroImageQuery，返回带 kind、thumbnailURL 和可选 language 的图片，kind 为 backdrop、poster 或 logo。
+
+```js
+export function search({ keyword, page }) {
+  const works = page === 1 && "示例电影".includes(keyword)
+    ? [{ id: "42", title: "示例电影", mediaCategory: "movie" }]
+    : [];
+  return { works, people: [], hasMore: false };
+}
+```

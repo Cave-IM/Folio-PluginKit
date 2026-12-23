@@ -68,7 +68,32 @@ export type Recommendations = {
   similarItems?: FeedItem[];
   relatedItems?: FeedItem[];
 };
+export type WorkRef = {
+  id: string;
+  mediaCategory: "movie" | "tv" | "variety" | "av";
+  externalIDs?: Record<string, string>;
+};
+export type SearchQuery = {
+  keyword: string;
+  page: number;
+  limit: number;
+  mediaCategory?: WorkRef["mediaCategory"] | "person";
+};
+export type SearchResult = {
+  works: (FeedItem & WorkRef)[];
+  people: (ActorProfile & { id: string })[];
+  hasMore?: boolean;
+};
+export type Artwork = HeroImage & {
+  kind: "backdrop" | "poster" | "logo";
+  thumbnailURL?: string;
+  language?: string;
+};
 export interface Plugin {
+  search?(query: SearchQuery, settings: Settings): SearchResult;
+  getWork?(ref: WorkRef, options: { summary: boolean }, settings: Settings): Record<string, unknown> | null;
+  getPerson?(ref: { id: string; name: string }, settings: Settings): ActorProfile | null;
+  getArtwork?(query: HeroImageQuery, settings: Settings): Artwork[];
   getHeroImages?(query: HeroImageQuery, settings: Settings): HeroImage[];
   getRecommendations?(query: HeroImageQuery, settings: Settings): Recommendations | null;
   getRecommendationDetail?(item: FeedItem, settings: Settings): Record<string, unknown> | null;

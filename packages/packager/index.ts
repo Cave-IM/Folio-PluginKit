@@ -320,4 +320,10 @@ export function smoke(m: any, code: string) {
     ? ["getFeedItems", "getCategories"]
     : ["scrape"])
     assert.equal(typeof context[hook], "function", hook);
+  for (const hook of ["search", "getWork", "getPerson", "getArtwork"]) {
+    if (m.capabilities?.includes(hook)) {
+      assert.equal(m.kind, "scraper", hook);
+      assert.equal(typeof context[hook], "function", hook);
+    }
+  }
 }
