@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 15,
+  "revision": 16,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -373,6 +373,86 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
+      "version": "1.2.6",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "64c4ef89a3e119f9af158ef25dfc332d37bba1246cba9ca421f8fecb1cfb1e38",
+      "sha256": "0b29d5e8de3f6ab4465494db6925d99978a4e5a38c3ceacf79c622c374f163ca",
+      "size": 22329,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.6.folio",
+      "publishedAt": "2026-12-23T10:41:39Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "tmdb_discovery",
+      "name": "TMDB 发现",
+      "version": "1.0.1",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "浏览今日与本周趋势，按类型、地区、年份、评分和原始语言发现电影与剧集。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "featuredFeed"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.1.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB 发现\n\n在 Folio 1.1.0 及以上版本中添加在线片库，选择 TMDB 发现。与官方 TMDB 刮削共用 v3 API Key，首次使用可在插件设置中填写。支持官方 API 地址及简体中文等元数据语言。\n\n浏览今日与本周趋势、电影和剧集榜单。在电影筛选和剧集筛选中组合条件，或输入中文名、原名搜索。搜索期间暂停应用筛选条件。详情页列出已解锁片库中匹配的版本，正片来自自己的片库。\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.\n",
+      "changelog": "## 1.0.1\n\n相似作品优先，过滤重复与当前影片，两组推荐合计最多 10 部。\n\n# 1.0.0\n\n新增电影和剧集趋势、榜单、组合筛选、搜索、详情及片库联动。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "9cee18ba4b7a8683b3b5bdce24cbc4399ae5941414871c5d97ec1807e731f3e8",
+      "sha256": "3e4703a5d2fb49a3a639abe94b8a5e481d29db73c7bfc8c22f090f88288359f7",
+      "size": 16706,
+      "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.1.folio",
+      "publishedAt": "2026-12-23T10:41:44Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    }
+  ],
+  "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
       "version": "1.2.5",
       "kind": "scraper",
       "runtime": "js",
@@ -447,9 +527,7 @@
       "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.0.folio",
       "publishedAt": "2026-12-22T15:27:25Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
-    }
-  ],
-  "history": [
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
