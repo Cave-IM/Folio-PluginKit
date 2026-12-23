@@ -49,7 +49,29 @@ export type FeedCategory = {
   systemImage?: string;
 };
 export type Settings = Record<string, string>;
+export type HeroImageQuery = {
+  title: string;
+  year?: string;
+  isTV: boolean;
+  tmdbID?: number;
+  doubanID?: string;
+};
+export type HeroImage = {
+  url: string;
+  width: number;
+  height: number;
+  voteAverage?: number;
+  voteCount?: number;
+  poster?: boolean;
+};
+export type Recommendations = {
+  similarItems?: FeedItem[];
+  relatedItems?: FeedItem[];
+};
 export interface Plugin {
+  getHeroImages?(query: HeroImageQuery, settings: Settings): HeroImage[];
+  getRecommendations?(query: HeroImageQuery, settings: Settings): Recommendations | null;
+  getRecommendationDetail?(item: FeedItem, settings: Settings): Record<string, unknown> | null;
   getCategories?(settings: Settings): FeedCategory[];
   /** filters 中保留键 `__query` 为二级页面底部搜索框提交的搜索关键词 */
   getFeedItems?(
