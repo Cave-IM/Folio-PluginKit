@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 16,
+  "revision": 17,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -91,13 +91,15 @@
     {
       "id": "scraper_avbase",
       "name": "AVBase",
-      "version": "1.0.7",
+      "version": "1.0.8",
       "kind": "scraper",
       "runtime": "js",
       "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
       "minimumPluginAPI": 2,
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "search"
+      ],
       "nsfw": true,
       "minimumAppVersion": "1.0.0",
       "mediaCategories": [
@@ -113,26 +115,29 @@
         ]
       },
       "description": "# AVBase\n\nDMM / 作品番号、封面、女优百科与高清剧照。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.0.8\n\n支持 Folio 全局搜索。\n\n## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "6653f3f65f8da1f74125925a5d87bf1936074c4d384b2411823e782ba56ae033",
-      "sha256": "47cc0d12cab50cc3098f68aff306ed12fbc39eb75d452aee42804839390b14b3",
-      "size": 13331,
-      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.7.folio",
-      "publishedAt": "2026-12-20T17:07:16Z",
+      "sourceDigest": "e071987f71897d7f5a9d5398fe2aad07fddbb467b2898e9b7a43cdc47d3507cb",
+      "sha256": "a3b3495b5e0e62480cb255c7c6a8b0e3d55a271f05224c428dda0aa629a1e2e4",
+      "size": 14675,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.8.folio",
+      "publishedAt": "2026-12-23T14:38:52Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
       "id": "scraper_douban",
       "name": "豆瓣",
-      "version": "1.0.8",
+      "version": "1.0.9",
       "kind": "scraper",
       "runtime": "js",
       "summary": "中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案",
       "minimumPluginAPI": 2,
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "search",
+        "getWork"
+      ],
       "nsfw": false,
       "minimumAppVersion": "1.0.0",
       "mediaCategories": [
@@ -149,14 +154,14 @@
         ]
       },
       "description": "# 豆瓣\n\n中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.0.8\n\n支持影院按需获取同一作品的剧照和海报尺寸。\n\n## 1.0.7\n\n当 rexxar 搜索未命中新剧或待播剧集时，自动通过豆瓣 subject_suggest 接口兜底匹配，修复部分剧集无法刮削演员与剧照的问题。\n\n## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.0.9\n\n支持 Folio 全局搜索。\n\n## 1.0.8\n\n支持影院按需获取同一作品的剧照和海报尺寸。\n\n## 1.0.7\n\n当 rexxar 搜索未命中新剧或待播剧集时，自动通过豆瓣 subject_suggest 接口兜底匹配，修复部分剧集无法刮削演员与剧照的问题。\n\n## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "3bba0f1a5e3feb81066b537d402528f52ca06a9871bb6cf16c9cc84ce4b358c7",
-      "sha256": "b8801fafd9935e2599d2b8616b0abe02ff848371f9be5d894019652c763460ac",
-      "size": 30429,
-      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.8.folio",
-      "publishedAt": "2026-12-23T05:05:24Z",
+      "sourceDigest": "3cbe4947bd96312a4468556ad8a4cf3f2444dd74fef0147c2eaa5e0ca1cfa8d7",
+      "sha256": "6b27e4de1361edfd55d4a4c38dc0f4deb82338e2c04085c9d4b50ba518368480",
+      "size": 31769,
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.9.folio",
+      "publishedAt": "2026-12-23T14:38:57Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -268,13 +273,15 @@
     {
       "id": "scraper_javbus",
       "name": "JavBus",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "kind": "scraper",
       "runtime": "js",
       "summary": "番号、演员与剧照刮削，支持自定义镜像域名",
       "minimumPluginAPI": 2,
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "search"
+      ],
       "nsfw": true,
       "minimumAppVersion": "1.0.0",
       "mediaCategories": [
@@ -290,26 +297,29 @@
         ]
       },
       "description": "# JavBus\n\n番号、演员与剧照刮削，支持自定义镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.0.4\n\n支持 Folio 全局搜索。\n\n## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "34f8e97d7b2840f9b3f54954c1bdcb99740ad76f024118f50006886c2f969a7b",
-      "sha256": "a02d24a748b4fbf68c0841171a685bf26f9f10e2a6584f02737c364ffaa60b20",
-      "size": 4890,
-      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.3.folio",
-      "publishedAt": "2026-12-16T16:32:25Z",
+      "sourceDigest": "8c25cb8bddf2b497612dbccad71a5a376dccfd5621df900cd627654f1f213ea7",
+      "sha256": "dd3610676039d82b6ee90b8676b7d4592c7293c867216609555517ee863dcf51",
+      "size": 7647,
+      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.4.folio",
+      "publishedAt": "2026-12-23T14:39:02Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
       "id": "scraper_javdb",
       "name": "JavDB",
-      "version": "1.0.3",
+      "version": "1.0.4",
       "kind": "scraper",
       "runtime": "js",
       "summary": "中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名",
       "minimumPluginAPI": 2,
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "search",
+        "cookieLogin"
+      ],
       "nsfw": true,
       "minimumAppVersion": "1.0.0",
       "mediaCategories": [
@@ -325,14 +335,14 @@
         ]
       },
       "description": "# JavDB\n\n中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.0.4\n\n支持 Folio 全局搜索。\n\n## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "c3903769c6a12d53842207ca0bdc6ff3a9026045777669a643e1ee7a6304ae60",
-      "sha256": "2d0e7fa416330097bdfd2d149c9b818f28a04f47be0f4b6575e4369d7b6a0071",
-      "size": 5373,
-      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.3.folio",
-      "publishedAt": "2026-12-16T16:32:27Z",
+      "sourceDigest": "5f2fd0f5ed28ab2eb81d047a0abdc16345ee23cc4172a925ce6b73d000ef7d4d",
+      "sha256": "949fd8aadce35862bfdc8ddebc9797f43cc2f4f811ccd644b25829613f07cd8f",
+      "size": 8719,
+      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.4.folio",
+      "publishedAt": "2026-12-23T14:39:06Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -373,13 +383,19 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
-      "version": "1.2.6",
+      "version": "1.2.7",
       "kind": "scraper",
       "runtime": "js",
       "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
       "minimumPluginAPI": 2,
       "dependencies": [],
-      "capabilities": [],
+      "capabilities": [
+        "search",
+        "getWork",
+        "getArtwork",
+        "getPerson",
+        "requiresAPIKey"
+      ],
       "nsfw": false,
       "minimumAppVersion": "1.0.0",
       "mediaCategories": [
@@ -398,14 +414,14 @@
         ]
       },
       "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "64c4ef89a3e119f9af158ef25dfc332d37bba1246cba9ca421f8fecb1cfb1e38",
-      "sha256": "0b29d5e8de3f6ab4465494db6925d99978a4e5a38c3ceacf79c622c374f163ca",
-      "size": 22329,
-      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.6.folio",
-      "publishedAt": "2026-12-23T10:41:39Z",
+      "sourceDigest": "1b531ce22906df1c17bb372f8b5cf2f004a75b41d5f76338892f395d224413eb",
+      "sha256": "c48b386c33b985354d6c46ee4f63c331bb1f7b71c4c97538321ff370041908a0",
+      "size": 25235,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.7.folio",
+      "publishedAt": "2026-12-23T14:39:11Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -450,6 +466,185 @@
     }
   ],
   "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
+      "version": "1.2.6",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "64c4ef89a3e119f9af158ef25dfc332d37bba1246cba9ca421f8fecb1cfb1e38",
+      "sha256": "0b29d5e8de3f6ab4465494db6925d99978a4e5a38c3ceacf79c622c374f163ca",
+      "size": 22329,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.6.folio",
+      "publishedAt": "2026-12-23T10:41:39Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "scraper_douban",
+      "name": "豆瓣",
+      "version": "1.0.8",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "star.bubble",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "movie.douban.com",
+          "m.douban.com"
+        ]
+      },
+      "description": "# 豆瓣\n\n中文影视剧/综艺海报、剧照、评分、演职员、预告片与影人档案。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.8\n\n支持影院按需获取同一作品的剧照和海报尺寸。\n\n## 1.0.7\n\n当 rexxar 搜索未命中新剧或待播剧集时，自动通过豆瓣 subject_suggest 接口兜底匹配，修复部分剧集无法刮削演员与剧照的问题。\n\n## 1.0.3\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.2\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "3bba0f1a5e3feb81066b537d402528f52ca06a9871bb6cf16c9cc84ce4b358c7",
+      "sha256": "b8801fafd9935e2599d2b8616b0abe02ff848371f9be5d894019652c763460ac",
+      "size": 30429,
+      "packageURL": "https://cave.im/plugins/packages/scraper_douban/1.0.8.folio",
+      "publishedAt": "2026-12-23T05:05:24Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "scraper_avbase",
+      "name": "AVBase",
+      "version": "1.0.7",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "DMM / 作品番号、封面、女优百科与高清剧照",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "jav"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.avbase.net"
+        ]
+      },
+      "description": "# AVBase\n\nDMM / 作品番号、封面、女优百科与高清剧照。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "6653f3f65f8da1f74125925a5d87bf1936074c4d384b2411823e782ba56ae033",
+      "sha256": "47cc0d12cab50cc3098f68aff306ed12fbc39eb75d452aee42804839390b14b3",
+      "size": 13331,
+      "packageURL": "https://cave.im/plugins/packages/scraper_avbase/1.0.7.folio",
+      "publishedAt": "2026-12-20T17:07:16Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "scraper_javdb",
+      "name": "JavDB",
+      "version": "1.0.3",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "jav"
+      ],
+      "systemImage": "person.text.rectangle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "javdb.com"
+        ]
+      },
+      "description": "# JavDB\n\n中文片名、评分与 FC2 刮削，支持登录 Cookies 与镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "c3903769c6a12d53842207ca0bdc6ff3a9026045777669a643e1ee7a6304ae60",
+      "sha256": "2d0e7fa416330097bdfd2d149c9b818f28a04f47be0f4b6575e4369d7b6a0071",
+      "size": 5373,
+      "packageURL": "https://cave.im/plugins/packages/scraper_javdb/1.0.3.folio",
+      "publishedAt": "2026-12-16T16:32:27Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "scraper_javbus",
+      "name": "JavBus",
+      "version": "1.0.3",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "番号、演员与剧照刮削，支持自定义镜像域名",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [],
+      "nsfw": true,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "jav"
+      ],
+      "systemImage": "globe",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "www.javbus.com"
+        ]
+      },
+      "description": "# JavBus\n\n番号、演员与剧照刮削，支持自定义镜像域名。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.0.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.0.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "34f8e97d7b2840f9b3f54954c1bdcb99740ad76f024118f50006886c2f969a7b",
+      "sha256": "a02d24a748b4fbf68c0841171a685bf26f9f10e2a6584f02737c364ffaa60b20",
+      "size": 4890,
+      "packageURL": "https://cave.im/plugins/packages/scraper_javbus/1.0.3.folio",
+      "publishedAt": "2026-12-16T16:32:25Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
