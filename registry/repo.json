@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 18,
+  "revision": 19,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -386,7 +386,7 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
-      "version": "1.2.7",
+      "version": "1.2.8",
       "kind": "scraper",
       "runtime": "js",
       "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
@@ -417,14 +417,14 @@
         ]
       },
       "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "1b531ce22906df1c17bb372f8b5cf2f004a75b41d5f76338892f395d224413eb",
-      "sha256": "c48b386c33b985354d6c46ee4f63c331bb1f7b71c4c97538321ff370041908a0",
-      "size": 25235,
-      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.7.folio",
-      "publishedAt": "2026-12-23T14:39:11Z",
+      "sourceDigest": "3efcd34eb89a5131d0c2ea037820c46a08f0c798e0b601899b3f7884e69a8a2e",
+      "sha256": "fd6a036d30ac85c64f221f8ec47516352674f82374b10511017ba209aba1af5f",
+      "size": 26730,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.8.folio",
+      "publishedAt": "2026-12-24T01:14:49Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -469,6 +469,50 @@
     }
   ],
   "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
+      "version": "1.2.7",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "search",
+        "getWork",
+        "getArtwork",
+        "getPerson",
+        "requiresAPIKey"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "1b531ce22906df1c17bb372f8b5cf2f004a75b41d5f76338892f395d224413eb",
+      "sha256": "c48b386c33b985354d6c46ee4f63c331bb1f7b71c4c97538321ff370041908a0",
+      "size": 25235,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.7.folio",
+      "publishedAt": "2026-12-23T14:39:11Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_fanza",
       "name": "FANZA (DMM)",
