@@ -38,3 +38,16 @@ export function search({ keyword, page }) {
 `searchResources(query, context)` 接收作品元数据与当前站点配置，自行选择检索词，返回 `{items, nextCursor?}`。每条结果需有稳定的 id、title 与 kind。share 使用 HTTPS url，可附 code 与 fileID。magnet 使用 uri。stream 提供 ref，选中后调用 listPlayback，再以选项 id 调用 resolvePlayback。请仅在能确认时填写 season 和 episode。资源搜索的网络桥接使用 folio.httpGet、folio.httpPost，响应包含 status 与 body。单次调用共用 8 秒预算。
 
 订阅插件声明 resourceSites，导出 parseSubscription 与 probeSite。用户确认域名并勾选站点后，context.site 携带该站点。自托管服务声明 resourceEndpoint，读取 context.endpoint 和可选 token。磁力播放适配器同时声明 magnetResolver 和 resourceStream，实现 resolveMagnet 生成播放选项。仅在用户请求播放时解析。保持账户凭据由宿主处理。
+
+## Folio 1.3.0 的异步接口与 Spider
+
+用 `folio-plugin init my-spider --type spider` 创建资源插件。在生成的目录运行 `folio-plugin test`。模板中的示例地址仅用于测试选集和解析结果。CLI 打包时内联 `folio-pluginkit/spider`，使用该模块的插件需声明 `minimumAppVersion` 为 1.3.0 或更高。
+
+`defineSpider({ search, detail, play })` 导出资源搜索、线路列表、播放解析三个钩子。每次调用使用新的全局环境。搜索返回 `list` 和可选的 `pagecount`，详情使用 `vod_play_from`、`vod_play_url` 和可选季号 `season`。多线路用 `$$$` 分隔，分集用 `#` 分隔，标题和播放标识用 `$` 分隔。播放时由 `play(line, value, context)` 返回 HTTPS 地址和可选请求头。
+
+在线片库、刮削和资源钩子可返回普通值或 Promise。异步钩子和以下新 API 均要求 Folio 1.3.0。安装校验与离线归档转换只运行同步纯函数，网络调用应放在在线钩子内。
+
+- `await folio.http.get(url, headers)`、`await folio.http.post(url, body, headers)` 和 `await fetch(url, options)` 支持 GET、POST 和字符串请求体。响应提供 `ok`、`status`、`text()` 和 `json()`。网络失败、拒绝访问和超限会拒绝 Promise。HTTP 错误状态由插件检查。
+- 资源钩子共用原有站点权限和每次调用 8 次请求预算。异步响应最多 4 MiB。资源插件等待 Promise 最多 8 秒，其他在线插件最多 30 秒。调用结束时清理定时器和网络任务。
+- `folio.html.xpath(html, expression)` 返回节点集的文本或属性值，最多 500 项。`import { select } from "folio-pluginkit/spider"` 可用 `select(html, "div.card a", "href")` 读取属性，支持标签、单个类名或 ID、后代选择器。
+- 纯 JS 依赖装在插件自己的 `node_modules`，将使用的顶层包列入插件 `package.json` 的 `dependencies`。构建产物必须自包含。Node 内置模块和动态加载外部代码不属于此接口。

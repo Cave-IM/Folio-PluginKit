@@ -1,0 +1,25 @@
+{
+  "manifestVersion": 2,
+  "id": "example-spider",
+  "name": "示例 Spider",
+  "version": "1.0.0",
+  "kind": "feed",
+  "runtime": "js",
+  "entry": "src/index.js",
+  "author": {
+    "name": "Example"
+  },
+  "summary": "离线演示",
+  "minimumPluginAPI": 2,
+  "capabilities": [
+    "resourceSearch",
+    "resourceStream"
+  ],
+  "dependencies": [],
+  "permissions": {
+    "network": []
+  },
+  "configFields": [],
+  "nsfw": false,
+  "minimumAppVersion": "1.3.0"
+}

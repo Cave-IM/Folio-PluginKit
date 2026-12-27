@@ -11,7 +11,7 @@
     "typescript": "7.0.2"
   },
   "name": "folio-pluginkit",
-  "version": "1.5.0",
+  "version": "1.6.0",
   "type": "module",
   "bin": {
     "folio-plugin": "packages/cli/index.js"
@@ -37,6 +37,11 @@
     "docs",
     "packages/*/*.js"
   ],
+  "exports": {
+    ".": { "types": "./packages/sdk/index.d.ts", "default": "./packages/packager/index.js" },
+    "./spider": { "types": "./packages/sdk/spider.d.ts", "default": "./packages/sdk/spider.js" },
+    "./*": "./*"
+  },
   "main": "packages/packager/index.js",
   "types": "packages/sdk/index.d.ts"
 }

@@ -1,4 +1,5 @@
 packages/*/*.js
+!packages/sdk/spider.js
 node_modules/
 dist/
 .astro/

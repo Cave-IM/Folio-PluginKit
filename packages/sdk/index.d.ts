@@ -1,3 +1,4 @@
+export type Awaitable<T> = T | Promise<T>;
 export type FeedItem = {
   id: string;
   title: string;
@@ -90,44 +91,57 @@ export type Artwork = HeroImage & {
   language?: string;
 };
 export interface Plugin {
-  search?(query: SearchQuery, settings: Settings): SearchResult;
-  getWork?(ref: WorkRef, options: { summary: boolean }, settings: Settings): Record<string, unknown> | null;
-  getPerson?(ref: { id: string; name: string }, settings: Settings): ActorProfile | null;
-  getArtwork?(query: HeroImageQuery, settings: Settings): Artwork[];
-  getHeroImages?(query: HeroImageQuery, settings: Settings): HeroImage[];
-  getRecommendations?(query: HeroImageQuery, settings: Settings): Recommendations | null;
-  getRecommendationDetail?(item: FeedItem, settings: Settings): Record<string, unknown> | null;
-  getCategories?(settings: Settings): FeedCategory[];
+  search?(query: SearchQuery, settings: Settings): Awaitable<SearchResult>;
+  getWork?(ref: WorkRef, options: { summary: boolean }, settings: Settings): Awaitable<Record<string, unknown> | null>;
+  getPerson?(ref: { id: string; name: string }, settings: Settings): Awaitable<ActorProfile | null>;
+  getArtwork?(query: HeroImageQuery, settings: Settings): Awaitable<Artwork[]>;
+  getHeroImages?(query: HeroImageQuery, settings: Settings): Awaitable<HeroImage[]>;
+  getRecommendations?(query: HeroImageQuery, settings: Settings): Awaitable<Recommendations | null>;
+  getRecommendationDetail?(item: FeedItem, settings: Settings): Awaitable<Record<string, unknown> | null>;
+  getCategories?(settings: Settings): Awaitable<FeedCategory[]>;
   /** filters 中保留键 `__query` 为二级页面底部搜索框提交的搜索关键词 */
   getFeedItems?(
     id: string,
     page: number,
     settings: Settings,
     filters: Settings,
-  ): { items: FeedItem[]; hasMore: boolean };
+  ): Awaitable<{ items: FeedItem[]; hasMore: boolean }>;
   getHomeFeedItems?(
     ids: string[],
     settings: Settings,
-  ): Record<string, { items: FeedItem[]; hasMore: boolean }>;
-  getItemDetail?(item: FeedItem, settings: Settings): Record<string, unknown>;
-  getActorDetail?(name: string, settings: Settings): ActorProfile | null;
+  ): Awaitable<Record<string, { items: FeedItem[]; hasMore: boolean }>>;
+  getItemDetail?(item: FeedItem, settings: Settings): Awaitable<Record<string, unknown>>;
+  getActorDetail?(name: string, settings: Settings): Awaitable<ActorProfile | null>;
   getPlayback?(
     item: FeedItem,
     settings: Settings,
-  ): { directLines: { title: string; streamURL: string }[] };
+  ): Awaitable<{ directLines: { title: string; streamURL: string }[] }>;
   scrape?(
     query: string,
     tv: boolean,
     preferred: string,
     settings: Settings,
-  ): Record<string, unknown> | null;
+  ): Awaitable<Record<string, unknown> | null>;
 }
 type Reply = { status: number; body: string };
+export interface HTTPResponse {
+  status: number;
+  ok: boolean;
+  text(): Promise<string>;
+  json(): Promise<unknown>;
+}
+export type Fetch = (url: string, options?: {method?: "GET" | "POST"; body?: string; headers?: Settings}) => Promise<HTTPResponse>;
 declare global {
   const folio: {
     httpGet(url: string, headers: Settings): Reply;
     httpPost(url: string, body: string, headers: Settings): Reply;
     log(message: string): void;
+    http: {
+      fetch: Fetch;
+      get(url: string, headers?: Settings): Promise<HTTPResponse>;
+      post(url: string, body: string, headers?: Settings): Promise<HTTPResponse>;
+    };
+    html: { xpath(html: string, expression: string): string[] };
   };
   const Folio: {
     resources: {
@@ -189,13 +203,13 @@ export interface ResourcePlugin {
   searchResources(
     query: ResourceQuery,
     context: SearchContext,
-  ): { items: ResourceHit[]; nextCursor?: string };
-  parseSubscription?(text: string): ResourceSite[];
-  probeSite?(input: string, context: SearchContext): boolean;
-  listPlayback?(ref: string, context: SearchContext): ResourceOption[];
+  ): Awaitable<{ items: ResourceHit[]; nextCursor?: string }>;
+  parseSubscription?(text: string): Awaitable<ResourceSite[]>;
+  probeSite?(input: string, context: SearchContext): Awaitable<boolean>;
+  listPlayback?(ref: string, context: SearchContext): Awaitable<ResourceOption[]>;
   resolvePlayback?(
     id: string,
     context: SearchContext,
-  ): { url: string; headers?: Record<string, string> };
-  resolveMagnet?(uri: string, context: SearchContext): ResourceOption[];
+  ): Awaitable<{ url: string; headers?: Record<string, string> }>;
+  resolveMagnet?(uri: string, context: SearchContext): Awaitable<ResourceOption[]>;
 }
