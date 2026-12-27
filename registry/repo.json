@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 23,
+  "revision": 24,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -716,6 +716,45 @@
     {
       "id": "scraper_imdb_trailer",
       "name": "IMDb 预告片",
+      "version": "1.0.1",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "基于共享 IMDb ID 通过 IMDb GraphQL 获取原生 MP4/HLS 预告片直链",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "getWork"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.graphql.imdb.com"
+        ]
+      },
+      "description": "",
+      "changelog": "",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "c7dfb0c15c271e113a77608af57d786167460a11594666fb598adb0b8eecd1fb",
+      "sha256": "dbf7c97a29b58402da42821e441591e725dce81ed6ede81eebb08489ba1333e7",
+      "size": 8432,
+      "packageURL": "https://cave.im/plugins/packages/scraper_imdb_trailer/1.0.1.folio",
+      "publishedAt": "2026-12-27T06:00:26Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    }
+  ],
+  "history": [
+    {
+      "id": "scraper_imdb_trailer",
+      "name": "IMDb 预告片",
       "version": "1.0.0",
       "kind": "scraper",
       "runtime": "js",
@@ -749,9 +788,7 @@
       "packageURL": "https://cave.im/plugins/packages/scraper_imdb_trailer/1.0.0.folio",
       "publishedAt": "2026-12-27T05:43:28Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
-    }
-  ],
-  "history": [
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
