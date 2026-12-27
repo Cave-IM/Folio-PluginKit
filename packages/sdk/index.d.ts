@@ -136,3 +136,66 @@ declare global {
     };
   };
 }
+
+export interface ResourceQuery {
+  title: string;
+  originalTitle?: string;
+  aliases: string[];
+  year?: number;
+  code?: string;
+  externalIDs: Record<string, string>;
+  mediaType?: "movie" | "series";
+  season?: number;
+  episode?: number;
+}
+export interface ResourceSite {
+  key: string;
+  name: string;
+  api: string;
+  type: number;
+}
+export interface SearchContext {
+  site?: ResourceSite;
+  cursor?: string;
+  endpoint?: string;
+  token?: string;
+}
+export type ResourceHit = {
+  id: string;
+  title: string;
+  quality?: string;
+  sizeBytes?: number;
+  subtitles?: string[];
+} & (
+  | {
+      kind: "share";
+      provider: string;
+      url: string;
+      code?: string;
+      fileID?: string;
+    }
+  | { kind: "magnet"; uri: string; seeders?: number }
+  | { kind: "stream"; ref: string; lineID?: string }
+);
+export interface ResourceOption {
+  id: string;
+  title: string;
+  line: string;
+  episode?: number;
+  season?: number;
+  quality?: string;
+}
+export interface ResourcePlugin {
+  searchResources(
+    query: ResourceQuery,
+    context: SearchContext,
+  ): { items: ResourceHit[]; nextCursor?: string };
+  parseSubscription?(text: string): ResourceSite[];
+  probeSite?(input: string, context: SearchContext): boolean;
+  listPlayback?(ref: string, context: SearchContext): ResourceOption[];
+  resolvePlayback?(
+    id: string,
+    context: SearchContext,
+  ): { url: string; headers?: Record<string, string> };
+  resolveMagnet?(uri: string, context: SearchContext): ResourceOption[];
+}

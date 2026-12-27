@@ -33,7 +33,7 @@ switch (cmd) {
       /^[a-zA-Z0-9_-]{1,80}$/.test(arg) &&
         !fs.existsSync(arg) &&
         flag === "--type" &&
-        ["feed", "scraper"].includes(kind),
+        ["feed", "scraper", "resource"].includes(kind),
     );
     fs.cpSync(path.join(root, "templates", kind), arg, { recursive: true });
     const file = path.join(arg, "manifest.json");

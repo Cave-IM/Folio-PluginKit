@@ -96,3 +96,14 @@ test("signed runtime bounds", () => {
   assert.equal(read().maximumPluginAPI, 4);
   assert.equal(read().minimumAppVersion, "26.1.0");
 });
+
+test("resource template requires a supported app and resource hooks", () => {
+  const { m, code } = compile("templates/resource");
+  smoke(m, code);
+  assert.throws(() => metadata({ ...m, minimumAppVersion: "1.1.0" }));
+  assert.throws(() => metadata({ ...m, capabilities: ["resourceSearch"] }));
+  assert.throws(() => smoke(m, "function getCategories() {}"));
+  assert.throws(() =>
+    smoke({ ...m, capabilities: [...m.capabilities, "resourceStream"] }, code),
+  );
+});

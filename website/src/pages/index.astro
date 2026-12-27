@@ -1,10 +1,11 @@
 ---
 import Layout from "../Layout.astro";
 import Mark from "../Mark.astro";
-import { base, repo, label, official } from "../catalog";
+import { base, repo, category, label, official } from "../catalog";
 const categories = [
   ["", "全部插件", "layout-grid"],
   ["feed", "在线片库", "movie"],
+  ["resource", "资源搜索", "search"],
   ["scraper", "刮削源", "database"],
 ];
 ---
@@ -90,7 +91,7 @@ const categories = [
       {repo.plugins.map((p) => (
         <a
           class="card"
-          data-kind={p.kind}
+          data-kind={category(p)}
           data-sensitive={Number(p.nsfw)}
           hidden={p.nsfw}
           href={base + p.id + "/"}

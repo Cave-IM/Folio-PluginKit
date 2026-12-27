@@ -30,3 +30,11 @@ export function search({ keyword, page }) {
   return { works, people: [], hasMore: false };
 }
 ```
+
+## 影片详情的资源搜索
+
+使用 `folio-plugin init my-source --type resource` 创建示例。V2 包使用 `feed` 和 `resourceSearch`，声明最低 Folio 版本 1.2.0 或更高。按实际返回类型选择 `resourceStream`、`resourceShare`、`resourceMagnet`。资源插件由详情页独立调度。类型定义见 packages/sdk/index.d.ts 中的 ResourcePlugin。
+
+`searchResources(query, context)` 接收作品元数据与当前站点配置，自行选择检索词，返回 `{items, nextCursor?}`。每条结果需有稳定的 id、title 与 kind。share 使用 HTTPS url，可附 code 与 fileID。magnet 使用 uri。stream 提供 ref，选中后调用 listPlayback，再以选项 id 调用 resolvePlayback。请仅在能确认时填写 season 和 episode。资源搜索的网络桥接使用 folio.httpGet、folio.httpPost，响应包含 status 与 body。单次调用共用 8 秒预算。
+
+订阅插件声明 resourceSites，导出 parseSubscription 与 probeSite。用户确认域名并勾选站点后，context.site 携带该站点。自托管服务声明 resourceEndpoint，读取 context.endpoint 和可选 token。磁力播放适配器同时声明 magnetResolver 和 resourceStream，实现 resolveMagnet 生成播放选项。仅在用户请求播放时解析。保持账户凭据由宿主处理。

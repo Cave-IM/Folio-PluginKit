@@ -45,6 +45,19 @@ const validate = new Ajv({ allErrors: true }).compile(
 );
 export function check(m: any) {
   assert(validate(m), JSON.stringify(validate.errors));
+  if (m.capabilities?.includes("resourceSearch")) {
+    const [major, minor] = m.minimumAppVersion.split(".").map(Number);
+    assert(
+      major > 1 || (major === 1 && minor >= 2),
+      "resourceSearch requires Folio 1.2.0",
+    );
+    if (m.capabilities.includes("magnetResolver")) {
+      assert(
+        m.capabilities.includes("resourceStream") &&
+          m.capabilities.includes("resourceEndpoint"),
+      );
+    }
+  }
   const { minimumPluginAPI, maximumPluginAPI } = m as any;
   assert(
     maximumPluginAPI === undefined || maximumPluginAPI >= minimumPluginAPI,
@@ -316,9 +329,17 @@ export function smoke(m: any, code: string) {
     { codeGeneration: { strings: false, wasm: false } },
   );
   vm.runInContext(code, context, { timeout: 1000 });
-  for (const hook of m.kind === "feed"
-    ? ["getFeedItems", "getCategories"]
-    : ["scrape"])
+  let hooks =
+    m.kind === "feed" ? ["getFeedItems", "getCategories"] : ["scrape"];
+  if (m.capabilities?.includes("resourceSearch")) {
+    hooks = ["searchResources"];
+    if (m.capabilities.includes("resourceStream"))
+      hooks.push("listPlayback", "resolvePlayback");
+    if (m.capabilities.includes("resourceSites"))
+      hooks.push("parseSubscription", "probeSite");
+    if (m.capabilities.includes("magnetResolver")) hooks.push("resolveMagnet");
+  }
+  for (const hook of hooks)
     assert.equal(typeof context[hook], "function", hook);
   for (const hook of ["search", "getWork", "getPerson", "getArtwork"]) {
     if (m.capabilities?.includes(hook)) {

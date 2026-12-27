@@ -17,6 +17,30 @@
     "configFields",
     "nsfw"
   ],
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "capabilities": {
+            "type": "array",
+            "contains": { "const": "resourceSearch" }
+          }
+        }
+      },
+      "then": {
+        "required": ["minimumAppVersion"],
+        "properties": {
+          "kind": { "const": "feed" },
+          "capabilities": {
+            "type": "array",
+            "contains": {
+              "enum": ["resourceStream", "resourceShare", "resourceMagnet"]
+            }
+          }
+        }
+      }
+    }
+  ],
   "properties": {
     "manifestVersion": {
       "const": 2

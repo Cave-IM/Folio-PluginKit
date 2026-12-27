@@ -57,7 +57,14 @@ export const docs = fs
   });
 export const art = (p: any, file: string) =>
   new URL("assets/", registry).href + p.id + "-" + p.version + "/" + file;
-export const label = (p: any) => (p.kind === "feed" ? "在线片库" : "刮削源");
+export const category = (p: any) =>
+  p.capabilities?.includes("resourceSearch") ? "resource" : p.kind;
+export const label = (p: any) =>
+  category(p) === "resource"
+    ? "资源搜索"
+    : p.kind === "feed"
+      ? "在线片库"
+      : "刮削源";
 
 export const revoked = (p: any) =>
   repo.revoked.includes(p.sha256) ||
