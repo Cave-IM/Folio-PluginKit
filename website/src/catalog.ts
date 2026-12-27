@@ -16,7 +16,16 @@ const publicKey = crypto.createPublicKey({
 });
 if (!crypto.verify(null, data, publicKey, read("registry/repo.sig")))
   throw Error("Invalid registry");
-export const repo = JSON.parse(data.toString());
+const signed = JSON.parse(data.toString());
+// Keep unlisted releases available to installed clients via the signed index.
+export const repo = official
+  ? {
+      ...signed,
+      plugins: signed.plugins.filter(
+        (plugin: { id: string }) => plugin.id !== "resource_archive",
+      ),
+    }
+  : signed;
 const registry = new URL(repo.repository);
 if (
   repo.signingPublicKey !== key.toString("base64") ||
