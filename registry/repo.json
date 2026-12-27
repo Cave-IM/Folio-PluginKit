@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 21,
+  "revision": 22,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -503,6 +503,214 @@
       "size": 7534,
       "packageURL": "https://cave.im/plugins/packages/scraper_omdb/1.0.0.folio",
       "publishedAt": "2026-12-25T17:35:31Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_archive",
+      "name": "Internet Archive",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "查找可播放的公开影视档案。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceStream"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "archive.org"
+        ]
+      },
+      "description": "# Internet Archive\n\n查找可播放的公开影视档案。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n",
+      "changelog": "## 1.0.0\n\n查找可播放的公开影视档案。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "d576d2e0163430bd1f34d7a8bf4a6ac625cd36e36b7072ea06202c8b2991479d",
+      "sha256": "e714f28923bc553b5ce80191d70a9fbeb43491347257c96aab617fdc0d5b369a",
+      "size": 4785,
+      "packageURL": "https://cave.im/plugins/packages/resource_archive/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:20Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_nyaa",
+      "name": "Nyaa",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "按原名或标题检索动画磁力资源。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceMagnet"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "nyaa.si"
+        ]
+      },
+      "description": "# Nyaa\n\n按原名或标题检索动画磁力资源。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n",
+      "changelog": "## 1.0.0\n\n按原名或标题检索动画磁力资源。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "a1055ce3d4f6693fe78aaf042e03abf44776c1fb1bf7823a97e06fbf29ffe81b",
+      "sha256": "e14842145e4b6b1c95797f1c8d036b53de42ee5881c36ce5421e047ef46c83b0",
+      "size": 4382,
+      "packageURL": "https://cave.im/plugins/packages/resource_nyaa/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:24Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_pansou",
+      "name": "PanSou",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "使用自定义 PanSou 服务搜索网盘分享。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceShare",
+        "resourceEndpoint"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": []
+      },
+      "description": "# PanSou\n\n使用自定义 PanSou 服务搜索网盘分享。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n填写服务根地址，如需鉴权填写 Bearer 令牌。\n",
+      "changelog": "## 1.0.0\n\n使用自定义 PanSou 服务搜索网盘分享。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "21975f2ec15453b672fcaff961d2dee789098fb28d89858715ee1bd2b83a2a28",
+      "sha256": "e3f0e88db95265f0a0373b683cab903e5eea1151321c18daece4aeefc411c9ca",
+      "size": 4581,
+      "packageURL": "https://cave.im/plugins/packages/resource_pansou/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:28Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_quarkshare",
+      "name": "夸克分享",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "从 quarkshare 公开频道的搜索结果提取夸克分享。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceShare"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "t.me"
+        ]
+      },
+      "description": "# 夸克分享\n\n按片名搜索网盘分享。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n",
+      "changelog": "## 1.0.0\n\n按片名搜索网盘分享。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "e4987d97ebbb23e01fcc9e791a570719055f925d57a5c2ca71b65ce4d708a987",
+      "sha256": "e98ffdc8088c5b899db514e1e6e3376215573e3c8d7c005186f2d418f8b946b8",
+      "size": 4748,
+      "packageURL": "https://cave.im/plugins/packages/resource_quarkshare/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:32Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_torrserver",
+      "name": "TorrServer",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "通过自托管 TorrServer 选择磁力中的视频并播放。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceStream",
+        "resourceEndpoint",
+        "magnetResolver"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": []
+      },
+      "description": "# TorrServer\n\n通过自托管 TorrServer 选择磁力中的视频并播放。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n填写 HTTPS 服务根地址。点击磁力资源的播放操作后才会发送磁力链接。\n",
+      "changelog": "## 1.0.0\n\n通过自托管 TorrServer 选择磁力中的视频并播放。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "f6836788016f50790e981f94f68a3f15950166ad879701934b00e617efb19744",
+      "sha256": "0130155df1149de8ac588e2966b5b46cd9324c4e7a77d3425bf284d9a1244186",
+      "size": 5134,
+      "packageURL": "https://cave.im/plugins/packages/resource_torrserver/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:36Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_tvbox",
+      "name": "TVBox",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "导入订阅，按已启用站点搜索影视与选集。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceStream",
+        "resourceSites"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": []
+      },
+      "description": "# TVBox\n\n导入订阅，按已启用站点搜索影视与选集。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n在订阅管理中添加 HTTPS 地址，确认域名并勾选站点。\n",
+      "changelog": "## 1.0.0\n\n导入订阅，按已启用站点搜索影视与选集。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "4df2d003186869a08da8006ccea3903a3323cfaa7a9caed391ddfd37369ab503",
+      "sha256": "6446eb964cdde408e17479a24da6023367e0d419cf16e3b86ced22086a00acd3",
+      "size": 7115,
+      "packageURL": "https://cave.im/plugins/packages/resource_tvbox/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:40Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }
   ],
