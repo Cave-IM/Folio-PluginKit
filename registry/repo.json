@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 25,
+  "revision": 26,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -682,19 +682,21 @@
     {
       "id": "resource_tvbox",
       "name": "TVBox",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "kind": "feed",
       "runtime": "js",
-      "summary": "导入订阅，按已启用站点搜索影视与选集。",
+      "summary": "导入 TVBox 或 Folio 订阅，搜索在线播放、网盘分享与磁力资源。",
       "minimumPluginAPI": 2,
       "dependencies": [],
       "capabilities": [
         "resourceSearch",
         "resourceStream",
-        "resourceSites"
+        "resourceSites",
+        "resourceShare",
+        "resourceMagnet"
       ],
       "nsfw": false,
-      "minimumAppVersion": "1.2.0",
+      "minimumAppVersion": "1.4.0",
       "systemImage": "magnifyingglass.circle",
       "author": {
         "name": "Folio"
@@ -702,15 +704,15 @@
       "permissions": {
         "network": []
       },
-      "description": "# TVBox\n\n导入订阅，按已启用站点搜索影视与选集。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n在订阅管理中添加 HTTPS 地址，确认域名并勾选站点。\n",
-      "changelog": "## 1.0.0\n\n导入订阅，按已启用站点搜索影视与选集。\n",
+      "description": "# TVBox\n\n在 Folio 1.4.0 或更新版本中打开插件详情，粘贴自己的 HTTPS 订阅地址，确认站点域名。成功检测的站点默认启用。进入影片详情的「搜索资源」查看结果。\n\n支持 Type 0 XML、Type 1 JSON 和兼容 CMS 的 Type 4 接口。Folio 扩展格式可通过 csp_FolioCMS 指定 JSON 接口，或通过 csp_FolioWanou 使用玩偶聚合搜索。具体的播放、网盘和磁力功能取决于站点返回内容和本机已配置的服务。\n\n未适配的 Spider 会保存在订阅详情中，插件升级后重新检测。仅支持签名包中已适配的爬虫，订阅中的脚本和 JAR 不会执行。\n",
+      "changelog": "# 1.1.0\n\n- 支持 Folio 订阅、站点配置保留、分页、网盘与磁力结果。未匹配的爬虫显示为待适配。\n\n## 1.0.0\n\n导入订阅，按已启用站点搜索影视与选集。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "4df2d003186869a08da8006ccea3903a3323cfaa7a9caed391ddfd37369ab503",
-      "sha256": "6446eb964cdde408e17479a24da6023367e0d419cf16e3b86ced22086a00acd3",
-      "size": 7115,
-      "packageURL": "https://cave.im/plugins/packages/resource_tvbox/1.0.0.folio",
-      "publishedAt": "2026-12-27T02:47:40Z",
+      "sourceDigest": "164b722324544c3e5316217bb55f72fabce99ee27ef845379ae15ef700631147",
+      "sha256": "bb9601009b22747f89982155fdd1a859f551650841d5b4d8ad734d9031dea13c",
+      "size": 13444,
+      "packageURL": "https://cave.im/plugins/packages/resource_tvbox/1.1.0.folio",
+      "publishedAt": "2026-12-27T13:16:05Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -857,6 +859,40 @@
     }
   ],
   "history": [
+    {
+      "id": "resource_tvbox",
+      "name": "TVBox",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "导入订阅，按已启用站点搜索影视与选集。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceStream",
+        "resourceSites"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": []
+      },
+      "description": "# TVBox\n\n导入订阅，按已启用站点搜索影视与选集。\n\n在 Folio 的插件管理中启用，从影片详情打开「资源搜索」。\n在订阅管理中添加 HTTPS 地址，确认域名并勾选站点。\n",
+      "changelog": "## 1.0.0\n\n导入订阅，按已启用站点搜索影视与选集。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "4df2d003186869a08da8006ccea3903a3323cfaa7a9caed391ddfd37369ab503",
+      "sha256": "6446eb964cdde408e17479a24da6023367e0d419cf16e3b86ced22086a00acd3",
+      "size": 7115,
+      "packageURL": "https://cave.im/plugins/packages/resource_tvbox/1.0.0.folio",
+      "publishedAt": "2026-12-27T02:47:40Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_imdb_trailer",
       "name": "IMDb 预告片",
