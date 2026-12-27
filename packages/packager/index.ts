@@ -3,6 +3,7 @@ import { crc32 } from "node:zlib";
 import { strict as assert } from "node:assert";
 import fs from "node:fs";
 import path from "node:path";
+import { fileURLToPath } from "node:url";
 import { buildSync } from "esbuild";
 import { Ajv } from "ajv";
 import vm from "node:vm";
@@ -35,7 +36,7 @@ export function signingKey() {
   assert.equal(key.asymmetricKeyType, "ed25519");
   return key;
 }
-const validate = new Ajv({ allErrors: true }).compile(
+const validate = new Ajv({ allErrors: true }).compile<Record<string, any>>(
   JSON.parse(
     fs.readFileSync(
       new URL("../schema/manifest.schema.json", import.meta.url),
@@ -273,7 +274,9 @@ export function compile(dir: string) {
   }
   check(m);
   read(m.entry);
+  const sdk = fileURLToPath(new URL("../sdk/spider.js", import.meta.url));
   const result = buildSync({
+    alias: { "folio-pluginkit/spider": sdk },
     entryPoints: [path.join(root, m.entry)],
     bundle: true,
     write: false,
@@ -285,8 +288,26 @@ export function compile(dir: string) {
     legalComments: "none",
     logLevel: "silent",
   });
+  const packageFile = path.join(root, "package.json");
+  const modules = path.join(root, "node_modules");
+  const declared = fs.existsSync(packageFile)
+    ? Object.keys(JSON.parse(read("package.json").toString()).dependencies ?? {})
+    : [];
+  const allowed = declared.map((name) => {
+    assert(/^(?:@[a-z0-9_-]+\/)?[a-z0-9_-][a-z0-9._-]*$/i.test(name));
+    return path.join(modules, name) + path.sep;
+  });
   for (const name of Object.keys(result.metafile.inputs)) {
     const file = fs.realpathSync(name);
+    if (file === sdk) {
+      const [major, minor] = (m.minimumAppVersion ?? "0.0").split(".").map(Number);
+      assert(major > 1 || (major === 1 && minor >= 3), "Spider SDK requires Folio 1.3.0");
+      continue;
+    }
+    if (file.startsWith(modules + path.sep)) {
+      assert(allowed.some((dir) => file.startsWith(dir)), "undeclared plugin dependency");
+      continue;
+    }
     assert(
       file.startsWith(root + path.sep) ||
         file.startsWith(path.resolve(root, "../../shared") + path.sep),
