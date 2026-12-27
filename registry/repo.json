@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 24,
+  "revision": 25,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -748,6 +748,111 @@
       "size": 8432,
       "packageURL": "https://cave.im/plugins/packages/scraper_imdb_trailer/1.0.1.folio",
       "publishedAt": "2026-12-27T06:00:26Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_gotopan",
+      "name": "GoToPan",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "搜索 GoToPan 公开频道中的夸克分享。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceShare"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "t.me"
+        ]
+      },
+      "description": "# GoToPan\n\n搜索 GoToPan 公开频道中的夸克分享。在影片详情中选择「搜索资源」即可使用。\n\n搜索时向 t.me 发送片名或番号。分享可用性与文件内容以打开后的网盘目录为准。\n",
+      "changelog": "# 1.0.0\n\n- 搜索 GoToPan 公开频道中的夸克分享。支持按分享标识去重。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "866d84164662da96781e4819840633abe1b397794be81b3b54928f765027b569",
+      "sha256": "9c3616cf91bd9ff80905951aafe66dab850f1b0787db56a03454ae9cf483ac5b",
+      "size": 6927,
+      "packageURL": "https://cave.im/plugins/packages/resource_gotopan/1.0.0.folio",
+      "publishedAt": "2026-12-27T08:29:54Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_lsp115",
+      "name": "Lsp115",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "搜索 Lsp115 公开频道中的 115 分享。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceShare"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "t.me"
+        ]
+      },
+      "description": "# Lsp115\n\n搜索 Lsp115 公开频道中的 115 分享。在影片详情中选择「搜索资源」即可使用。\n\n搜索时向 t.me 发送片名或番号。分享可用性与文件内容以打开后的网盘目录为准。\n",
+      "changelog": "# 1.0.0\n\n- 搜索 Lsp115 公开频道中的 115 分享。支持按分享标识去重。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "06078d2f088c5022b3cae34242e72d7213127ee17dafb4af87eab65d41b35492",
+      "sha256": "a616ebc639e129ab55f285001bc36b8bb429c8049632bfcfffa20d89dcb31f52",
+      "size": 6897,
+      "packageURL": "https://cave.im/plugins/packages/resource_lsp115/1.0.0.folio",
+      "publishedAt": "2026-12-27T08:29:58Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "resource_wanou",
+      "name": "玩偶",
+      "version": "1.0.0",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "搜索玩偶聚合接口中的夸克和 115 分享。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "resourceSearch",
+        "resourceShare"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.2.0",
+      "systemImage": "magnifyingglass.circle",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "woog.nxog.eu.org"
+        ]
+      },
+      "description": "# 玩偶\n\n搜索玩偶聚合接口中的夸克和 115 分享。在影片详情中选择「搜索资源」即可使用。\n\n搜索时向 woog.nxog.eu.org 发送片名或番号。分享可用性与文件内容以打开后的网盘目录为准。\n",
+      "changelog": "# 1.0.0\n\n- 搜索玩偶聚合接口中的夸克和 115 分享。支持按分享标识去重。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "d6ff996215910655c1ede9d3aaea106ccfa4f71050fe36a6197bd8f2cc5dd014",
+      "sha256": "52563a3a46e97e43eb6fdbaba06c8c08c4f67910d08fd976ee6993ae03ddf9c7",
+      "size": 6216,
+      "packageURL": "https://cave.im/plugins/packages/resource_wanou/1.0.0.folio",
+      "publishedAt": "2026-12-27T08:30:03Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     }
   ],
