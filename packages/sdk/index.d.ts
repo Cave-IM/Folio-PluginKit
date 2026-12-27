@@ -162,7 +162,25 @@ export interface ResourceQuery {
   season?: number;
   episode?: number;
 }
+export interface FolioSubscription {
+  folio?: { schemaVersion: 1; name?: string };
+  sites: Array<{
+    key: string;
+    name?: string;
+    type: number;
+    api: string;
+    searchable?: boolean | 0 | 1;
+    ext?: unknown;
+  }>;
+}
+
 export interface ResourceSite {
+  /** Output of the signed parser, never a permission grant. */
+  endpoint?: string;
+  searchable?: boolean;
+  extJSON?: string;
+  subscriptionName?: string;
+  equivalentPlugin?: string;
   key: string;
   name: string;
   api: string;
