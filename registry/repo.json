@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 31,
+  "revision": 32,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -386,7 +386,7 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
-      "version": "1.2.17",
+      "version": "1.2.19",
       "kind": "scraper",
       "runtime": "js",
       "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
@@ -417,20 +417,20 @@
         ]
       },
       "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.2.19\n\n剧照（`backdrops` / `previewImages`）排序全面对齐 TMDB 官网默认规则：「未定义语言（`null`）」无字剧照严格置顶，组内按 `vote_average ↓ → vote_count ↓ → 分辨率 ↓` 排序；`getWork` 同步返回按该规则排序的剧照列表。\n\n## 1.2.18\n\n`getWork` / `getItemDetail` 补充请求并返回 `external_ids`（`externalIDs.imdb`）、`voteAverage`、`ratings`、全部联合导演（`, ` 连接）以及导演头像与人物 ID，打通直查模式下的 IMDb / 烂番茄 / 爆米花等多源评分与导演详情跳转。\n\n## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "384facf2854871b830bdc72d6a0a44a005df5dd314dfa94222422e06c74fa006",
-      "sha256": "febda51dac145e2c2b7a3efe76d068b9206bea54ac1f1a6abb9fbc545a0567cc",
-      "size": 39556,
-      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.17.folio",
-      "publishedAt": "2026-12-29T11:35:04Z",
+      "sourceDigest": "986077be55e95cdcf1f36d03cc86eb1e01cb05bca60b236dc18be587881acf0f",
+      "sha256": "5bd5010e61fbc85a50a2d5234ac4910fac7e206c20a077e5edeb3f9989b78abd",
+      "size": 44168,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.19.folio",
+      "publishedAt": "2026-12-29T13:40:44Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
       "id": "tmdb_discovery",
       "name": "TMDB 发现",
-      "version": "1.0.2",
+      "version": "1.0.3",
       "kind": "feed",
       "runtime": "js",
       "summary": "浏览今日与本周趋势，按类型、地区、年份、评分和原始语言发现电影与剧集。",
@@ -457,14 +457,14 @@
         ]
       },
       "description": "# TMDB 发现\n\n在 Folio 1.1.0 及以上版本中添加在线片库，选择 TMDB 发现。与官方 TMDB 刮削共用 v3 API Key，首次使用可在插件设置中填写。支持官方 API 地址及简体中文等元数据语言。\n\n浏览今日与本周趋势、电影和剧集榜单。在电影筛选和剧集筛选中组合条件，或输入中文名、原名搜索。搜索期间暂停应用筛选条件。详情页列出已解锁片库中匹配的版本，正片来自自己的片库。\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.\n",
-      "changelog": "## 1.0.2\n\n同步共享作品详情：使用已经取得的演职员 ID 关联演员身份，不增加请求。\n\n## 1.0.1\n\n相似作品优先，过滤重复与当前影片，两组推荐合计最多 10 部。\n\n# 1.0.0\n\n新增电影和剧集趋势、榜单、组合筛选、搜索、详情及片库联动。\n",
+      "changelog": "## 1.0.3\n\n同步共享作品详情 `shared/tmdb/detail.js`：补充 `external_ids`（`imdb`）、`ratings`、全部联合导演、导演头像与人物 ID，以及按 TMDB 官网「未定义语言 + Rating 降序」排列的 `previewImages`。\n\n## 1.0.2\n\n同步共享作品详情：使用已经取得的演职员 ID 关联演员身份，不增加请求。\n\n## 1.0.1\n\n相似作品优先，过滤重复与当前影片，两组推荐合计最多 10 部。\n\n# 1.0.0\n\n新增电影和剧集趋势、榜单、组合筛选、搜索、详情及片库联动。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "f7083e47bb120c50f7b18caeb63f1d45eca55b0b1409d1d84cbbc6d8c1207ee9",
-      "sha256": "b47d919c8e94846752cdd31fac0a94750dc7455fb8c60ad347eacaabda1c73b4",
-      "size": 18725,
-      "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.2.folio",
-      "publishedAt": "2026-12-29T07:17:42Z",
+      "sourceDigest": "165b484209e9f94eb8891fa700725d74a1712b609de6210504dace62d578ad91",
+      "sha256": "0ebed951cc3035c8bc1b99bb50116537510be606d0833a499ddafd3cb8f3c82d",
+      "size": 21648,
+      "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.3.folio",
+      "publishedAt": "2026-12-29T13:40:48Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -859,6 +859,90 @@
     }
   ],
   "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
+      "version": "1.2.17",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "search",
+        "getWork",
+        "getArtwork",
+        "getPerson",
+        "requiresAPIKey"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "384facf2854871b830bdc72d6a0a44a005df5dd314dfa94222422e06c74fa006",
+      "sha256": "febda51dac145e2c2b7a3efe76d068b9206bea54ac1f1a6abb9fbc545a0567cc",
+      "size": 39556,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.17.folio",
+      "publishedAt": "2026-12-29T11:35:04Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
+    {
+      "id": "tmdb_discovery",
+      "name": "TMDB 发现",
+      "version": "1.0.2",
+      "kind": "feed",
+      "runtime": "js",
+      "summary": "浏览今日与本周趋势，按类型、地区、年份、评分和原始语言发现电影与剧集。",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "featuredFeed"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.1.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "sparkles.tv",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB 发现\n\n在 Folio 1.1.0 及以上版本中添加在线片库，选择 TMDB 发现。与官方 TMDB 刮削共用 v3 API Key，首次使用可在插件设置中填写。支持官方 API 地址及简体中文等元数据语言。\n\n浏览今日与本周趋势、电影和剧集榜单。在电影筛选和剧集筛选中组合条件，或输入中文名、原名搜索。搜索期间暂停应用筛选条件。详情页列出已解锁片库中匹配的版本，正片来自自己的片库。\n\nThis product uses the TMDB API but is not endorsed or certified by TMDB.\n",
+      "changelog": "## 1.0.2\n\n同步共享作品详情：使用已经取得的演职员 ID 关联演员身份，不增加请求。\n\n## 1.0.1\n\n相似作品优先，过滤重复与当前影片，两组推荐合计最多 10 部。\n\n# 1.0.0\n\n新增电影和剧集趋势、榜单、组合筛选、搜索、详情及片库联动。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "f7083e47bb120c50f7b18caeb63f1d45eca55b0b1409d1d84cbbc6d8c1207ee9",
+      "sha256": "b47d919c8e94846752cdd31fac0a94750dc7455fb8c60ad347eacaabda1c73b4",
+      "size": 18725,
+      "packageURL": "https://cave.im/plugins/packages/tmdb_discovery/1.0.2.folio",
+      "publishedAt": "2026-12-29T07:17:42Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
