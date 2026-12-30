@@ -18,11 +18,19 @@ if (!crypto.verify(null, data, publicKey, read("registry/repo.sig")))
   throw Error("Invalid registry");
 const signed = JSON.parse(data.toString());
 // Keep unlisted releases available to installed clients via the signed index.
+const unlisted = new Set([
+  "resource_archive",
+  "resource_tvbox", // Built into Folio since 1.4.1.
+  // Public channels now use resource_telegram.
+  "resource_quarkshare",
+  "resource_gotopan",
+  "resource_lsp115",
+]);
 export const repo = official
   ? {
       ...signed,
       plugins: signed.plugins.filter(
-        (plugin: { id: string }) => plugin.id !== "resource_archive",
+        (plugin: { id: string }) => !unlisted.has(plugin.id),
       ),
     }
   : signed;
