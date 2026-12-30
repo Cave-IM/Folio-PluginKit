@@ -12,6 +12,7 @@ import {
   remote,
   packageAddress,
   registry,
+  lifecyclePolicy,
 } from "../verifier/index.ts";
 
 const api = "https://api.github.com/repos/Cave-IM/Folio-PluginKit/releases";
@@ -104,7 +105,7 @@ export async function publish(root: string, out: string, selected?: string) {
   const entries: any[] = [];
   const list = prepare(root, out, undefined, "test");
   const changed = changedPlugins(list, last, selected);
-  if (!changed.length && !process.env.FOLIO_POLICY) return;
+  if (!changed.length && !process.env.FOLIO_POLICY && !lifecycleChanged(last)) return;
   for (const id of changed) {
     const m = list.find((x) => x.m.id === id)!.m,
       stem = id + "-" + m.version;
@@ -150,6 +151,10 @@ export async function publish(root: string, out: string, selected?: string) {
   git("add", "--force", "registry");
   git("commit", "-m", "Release signed registry " + ((last?.revision ?? 0) + 1));
   git("push", "origin", "HEAD:main");
+}
+
+export function lifecycleChanged(previous: any) {
+  return JSON.stringify(lifecyclePolicy(previous)) !== JSON.stringify(previous?.lifecycle ?? {});
 }
 
 export function changedPlugins(

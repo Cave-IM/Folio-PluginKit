@@ -34,6 +34,7 @@ const description = p.description.replace(/^# .*\n/, "").trim();
       <Mark p={p} />
       <div>
         <h1>{p.name}</h1>
+        {repo.lifecycle?.[p.id]?.status === "deprecated" && <p>此插件已停止维护</p>}
         <div class="publisher">
           {p.author.name}
           {official && <i class="ti ti-rosette-discount-check"></i>} ·{" "}

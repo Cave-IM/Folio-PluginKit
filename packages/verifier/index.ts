@@ -55,6 +55,7 @@ export function registry(dir: string, expected = keys.signing) {
       repo.keyId === hash(Buffer.from(expected, "base64")),
   );
   graph(repo.plugins);
+  validateLifecycle(repo.lifecycle ?? {}, repo.plugins, repo.history, repo.revoked);
   return repo;
 }
 export function prepare(
@@ -163,6 +164,45 @@ export function mergeVersions(previous: any, additions: any[], keyId: string) {
   return { plugins: [...heads.values()], history };
 }
 
+export function validateLifecycle(
+  lifecycle: Record<string, { status: string; replacement?: string }>,
+  plugins: any[],
+  history: any[],
+  revoked: string[],
+) {
+  const ids = new Set(plugins.map((item) => item.id));
+  assert(lifecycle && typeof lifecycle === "object" && !Array.isArray(lifecycle));
+  for (const plugin of plugins) {
+    if (["active", "deprecated"].includes(lifecycle[plugin.id]?.status ?? "active")) {
+      for (const dependency of plugin.dependencies ?? []) {
+        assert(["active", "deprecated"].includes(lifecycle[dependency]?.status ?? "active"),
+          "hidden dependency: " + dependency);
+      }
+    }
+  }
+  for (const [id, rule] of Object.entries(lifecycle)) {
+    assert(ids.has(id), "unknown plugin: " + id);
+    assert(["active", "deprecated", "replaced", "builtin", "unlisted", "revoked"].includes(rule.status));
+    if (rule.status === "replaced") {
+      const target = rule.replacement;
+      assert(target && ids.has(target) && target !== id && (lifecycle[target]?.status ?? "active") === "active",
+        "invalid replacement: " + id);
+    } else {
+      assert(rule.replacement === undefined);
+    }
+    if (rule.status === "revoked") {
+      assert([...plugins, ...history].filter((item) => item.id === id)
+        .every((item) => revoked.includes(item.sha256) || revoked.includes(item.signingKeyId)),
+        "revoked plugin requires signed revocations: " + id);
+    }
+  }
+}
+
+export function lifecyclePolicy(previous: any) {
+  const file = process.env.FOLIO_LIFECYCLE;
+  return file ? read(file) : previous?.lifecycle ?? {};
+}
+
 export function generate(
   dir: string,
   entries: any[],
@@ -182,6 +222,9 @@ export function generate(
   const policy = process.env.FOLIO_POLICY
     ? read(process.env.FOLIO_POLICY)
     : (previous ?? {});
+  const lifecycle = lifecyclePolicy(previous);
+  const revoked = [...new Set<string>([...(previous?.revoked ?? []), ...(policy.revoked ?? [])])];
+  validateLifecycle(lifecycle, plugins, history, revoked);
   const data = Buffer.from(
     json({
       schemaVersion: 2,
@@ -191,10 +234,9 @@ export function generate(
       signingPublicKey,
       keyId,
       publisher: signingPublicKey === keys.signing ? "folio-official" : keyId,
-      revoked: [
-        ...new Set([...(previous?.revoked ?? []), ...(policy.revoked ?? [])]),
-      ],
-      rotations: policy.rotations ?? [],
+      revoked,
+      lifecycle,
+      rotations: policy.rotations ?? previous?.rotations ?? [],
       plugins,
       history,
     }),
