@@ -2,11 +2,34 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 35,
+  "revision": 36,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
   "revoked": [],
+  "lifecycle": {
+    "resource_archive": {
+      "status": "unlisted"
+    },
+    "resource_tvbox": {
+      "status": "builtin"
+    },
+    "resource_wanou": {
+      "status": "unlisted"
+    },
+    "resource_quarkshare": {
+      "status": "replaced",
+      "replacement": "resource_telegram"
+    },
+    "resource_gotopan": {
+      "status": "replaced",
+      "replacement": "resource_telegram"
+    },
+    "resource_lsp115": {
+      "status": "replaced",
+      "replacement": "resource_telegram"
+    }
+  },
   "rotations": [],
   "plugins": [
     {
