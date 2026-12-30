@@ -21,6 +21,7 @@ const signed = JSON.parse(data.toString());
 const unlisted = new Set([
   "resource_archive",
   "resource_tvbox", // Built into Folio since 1.4.1.
+  "resource_wanou", // Available through TVBox subscriptions.
   // Public channels now use resource_telegram.
   "resource_quarkshare",
   "resource_gotopan",
