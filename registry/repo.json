@@ -2,7 +2,7 @@
   "schemaVersion": 2,
   "name": "Folio 官方插件仓库",
   "repository": "https://cave.im/plugins/registry/repo.json",
-  "revision": 39,
+  "revision": 40,
   "signingPublicKey": "w5//Tvl/wf7AWtuPGUvQ1ykAAArkbIifTFDTm81x+8g=",
   "keyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b",
   "publisher": "folio-official",
@@ -409,7 +409,7 @@
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
-      "version": "1.2.24",
+      "version": "1.2.25",
       "kind": "scraper",
       "runtime": "js",
       "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
@@ -440,14 +440,14 @@
         ]
       },
       "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
-      "changelog": "## 1.2.24\n\n新增残缺重复词条识别与正片续季替换：当严格同年命中的剧集词条明显为残缺占位词条（如 TMDB `345097`：无简介、无演员、`vote_count <= 2`）时，自动剥离续作前缀并去掉 `first_air_date_year` 补搜，切换回包含同年播出季且资料更完整的正片剧集（如 TMDB `64840`《信号》第 2 季）。\n\n## 1.2.23\n\n`fallbackSearchTitles` 补充中/韩/英文续作序数前缀剥离（如 `第二个信号` → `信号`、`두번째 시그널` → `시그널`、`The Second Signal` → `Signal`），配合 `1.2.22` 的剧集续季 `seasons[].air_date` 严格同年校验，解决豆瓣独立续作条目在 TMDB 合并于首季时搜索为空的问题。\n\n## 1.2.22\n\n新增剧集续季兜底匹配：当豆瓣将热播续季拆为独立条目（如 `第二个信号` / `두번째 시그널` 2026）而 TMDB 合并在首季条目（如 `Signal` 2016 S2）下时，若严格首播年份无命中则去掉 `first_air_date_year` 补搜，仅当候选剧集 `seasons[].air_date` 严格匹配目标年份时命中并拉取该季分集供宿主校验证据。\n\n## 1.2.21\n\n`fallbackSearchTitles` 补充英文连词（` and ` / ` & `）截取主标题，支持如豆瓣原名 `Harry Potter and the Philosopher's Stone` 在 TMDB 无直出结果时自动补搜 `Harry Potter` 并严格校验年份命中 `tv:224377`。\n\n## 1.2.20\n\n增强 `pickBestTMDBMatch` 跨语言别名兜底：中文标题配合严格年份搜索若返回多条纯外文条目（如正片剧集 `Harry Potter` 与同年份衍生条目），自动按票数与热度择优返回正片，同时严守同语言不匹配校验。\n\n## 1.2.19\n\n剧照（`backdrops` / `previewImages`）排序全面对齐 TMDB 官网默认规则：「未定义语言（`null`）」无字剧照严格置顶，组内按 `vote_average ↓ → vote_count ↓ → 分辨率 ↓` 排序；`getWork` 同步返回按该规则排序的剧照列表。\n\n## 1.2.18\n\n`getWork` / `getItemDetail` 补充请求并返回 `external_ids`（`externalIDs.imdb`）、`voteAverage`、`ratings`、全部联合导演（`, ` 连接）以及导演头像与人物 ID，打通直查模式下的 IMDb / 烂番茄 / 爆米花等多源评分与导演详情跳转。\n\n## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "changelog": "## 1.2.25\n\n`fallbackSearchTitles` 补充中/英文季数后缀剥离（如 `Emily in Paris Season 6` → `Emily in Paris`、`艾米丽在巴黎 第六季` → `艾米丽在巴黎`、`现在就出发 第四季` → `现在就出发`），配合续季 `seasons[].air_date` 严格同年校验精准命中正片并拉回对应季分集。\n\n## 1.2.24\n\n新增残缺重复词条识别与正片续季替换：当严格同年命中的剧集词条明显为残缺占位词条（如 TMDB `345097`：无简介、无演员、`vote_count <= 2`）时，自动剥离续作前缀并去掉 `first_air_date_year` 补搜，切换回包含同年播出季且资料更完整的正片剧集（如 TMDB `64840`《信号》第 2 季）。\n\n## 1.2.23\n\n`fallbackSearchTitles` 补充中/韩/英文续作序数前缀剥离（如 `第二个信号` → `信号`、`두번째 시그널` → `시그널`、`The Second Signal` → `Signal`），配合 `1.2.22` 的剧集续季 `seasons[].air_date` 严格同年校验，解决豆瓣独立续作条目在 TMDB 合并于首季时搜索为空的问题。\n\n## 1.2.22\n\n新增剧集续季兜底匹配：当豆瓣将热播续季拆为独立条目（如 `第二个信号` / `두번째 시그널` 2026）而 TMDB 合并在首季条目（如 `Signal` 2016 S2）下时，若严格首播年份无命中则去掉 `first_air_date_year` 补搜，仅当候选剧集 `seasons[].air_date` 严格匹配目标年份时命中并拉取该季分集供宿主校验证据。\n\n## 1.2.21\n\n`fallbackSearchTitles` 补充英文连词（` and ` / ` & `）截取主标题，支持如豆瓣原名 `Harry Potter and the Philosopher's Stone` 在 TMDB 无直出结果时自动补搜 `Harry Potter` 并严格校验年份命中 `tv:224377`。\n\n## 1.2.20\n\n增强 `pickBestTMDBMatch` 跨语言别名兜底：中文标题配合严格年份搜索若返回多条纯外文条目（如正片剧集 `Harry Potter` 与同年份衍生条目），自动按票数与热度择优返回正片，同时严守同语言不匹配校验。\n\n## 1.2.19\n\n剧照（`backdrops` / `previewImages`）排序全面对齐 TMDB 官网默认规则：「未定义语言（`null`）」无字剧照严格置顶，组内按 `vote_average ↓ → vote_count ↓ → 分辨率 ↓` 排序；`getWork` 同步返回按该规则排序的剧照列表。\n\n## 1.2.18\n\n`getWork` / `getItemDetail` 补充请求并返回 `external_ids`（`externalIDs.imdb`）、`voteAverage`、`ratings`、全部联合导演（`, ` 连接）以及导演头像与人物 ID，打通直查模式下的 IMDb / 烂番茄 / 爆米花等多源评分与导演详情跳转。\n\n## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
       "icon": "",
       "screenshots": [],
-      "sourceDigest": "2999f275b5977756b3eadc4bbd53f9132ffdd75a008a3a49d397f1bc6c63b3e4",
-      "sha256": "5b8fcb608bcfdebb934cbed0beb61b1e319e31c64f9709e160458d3efcdf4311",
-      "size": 54263,
-      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.24.folio",
-      "publishedAt": "2026-12-30T14:59:43Z",
+      "sourceDigest": "71ed850cb9775ccc5d0d2a5da388bf9c811fe8bb7913e52012d04fd5c1c307b9",
+      "sha256": "b916555589318332310c51f935a2fce17c263b75c861e7b47044f182531c9407",
+      "size": 55329,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.25.folio",
+      "publishedAt": "2026-12-30T15:08:51Z",
       "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
     },
     {
@@ -918,6 +918,50 @@
     }
   ],
   "history": [
+    {
+      "id": "scraper_tmdb",
+      "name": "TMDB",
+      "version": "1.2.24",
+      "kind": "scraper",
+      "runtime": "js",
+      "summary": "全球电影/电视剧与演职员高清海报、评分、简介与多季资料",
+      "minimumPluginAPI": 2,
+      "dependencies": [],
+      "capabilities": [
+        "search",
+        "getWork",
+        "getArtwork",
+        "getPerson",
+        "requiresAPIKey"
+      ],
+      "nsfw": false,
+      "minimumAppVersion": "1.0.0",
+      "mediaCategories": [
+        "movieTV"
+      ],
+      "systemImage": "film.stack",
+      "author": {
+        "name": "Folio"
+      },
+      "permissions": {
+        "network": [
+          "api.themoviedb.org",
+          "image.tmdb.org",
+          "www.youtube.com",
+          "img.youtube.com"
+        ]
+      },
+      "description": "# TMDB\n\n全球电影/电视剧与演职员高清海报、评分、简介与多季资料。\n\n在媒体库的刮削设置中启用此来源，按需填写插件配置。\n",
+      "changelog": "## 1.2.24\n\n新增残缺重复词条识别与正片续季替换：当严格同年命中的剧集词条明显为残缺占位词条（如 TMDB `345097`：无简介、无演员、`vote_count <= 2`）时，自动剥离续作前缀并去掉 `first_air_date_year` 补搜，切换回包含同年播出季且资料更完整的正片剧集（如 TMDB `64840`《信号》第 2 季）。\n\n## 1.2.23\n\n`fallbackSearchTitles` 补充中/韩/英文续作序数前缀剥离（如 `第二个信号` → `信号`、`두번째 시그널` → `시그널`、`The Second Signal` → `Signal`），配合 `1.2.22` 的剧集续季 `seasons[].air_date` 严格同年校验，解决豆瓣独立续作条目在 TMDB 合并于首季时搜索为空的问题。\n\n## 1.2.22\n\n新增剧集续季兜底匹配：当豆瓣将热播续季拆为独立条目（如 `第二个信号` / `두번째 시그널` 2026）而 TMDB 合并在首季条目（如 `Signal` 2016 S2）下时，若严格首播年份无命中则去掉 `first_air_date_year` 补搜，仅当候选剧集 `seasons[].air_date` 严格匹配目标年份时命中并拉取该季分集供宿主校验证据。\n\n## 1.2.21\n\n`fallbackSearchTitles` 补充英文连词（` and ` / ` & `）截取主标题，支持如豆瓣原名 `Harry Potter and the Philosopher's Stone` 在 TMDB 无直出结果时自动补搜 `Harry Potter` 并严格校验年份命中 `tv:224377`。\n\n## 1.2.20\n\n增强 `pickBestTMDBMatch` 跨语言别名兜底：中文标题配合严格年份搜索若返回多条纯外文条目（如正片剧集 `Harry Potter` 与同年份衍生条目），自动按票数与热度择优返回正片，同时严守同语言不匹配校验。\n\n## 1.2.19\n\n剧照（`backdrops` / `previewImages`）排序全面对齐 TMDB 官网默认规则：「未定义语言（`null`）」无字剧照严格置顶，组内按 `vote_average ↓ → vote_count ↓ → 分辨率 ↓` 排序；`getWork` 同步返回按该规则排序的剧照列表。\n\n## 1.2.18\n\n`getWork` / `getItemDetail` 补充请求并返回 `external_ids`（`externalIDs.imdb`）、`voteAverage`、`ratings`、全部联合导演（`, ` 连接）以及导演头像与人物 ID，打通直查模式下的 IMDb / 烂番茄 / 爆米花等多源评分与导演详情跳转。\n\n## 1.2.17\n\n将 `scrape()` 的搜索匹配逻辑与 `resolveWork()` 统一收口，复用 `pickBestTMDBMatch`（含跨语言别名唯一命中兜底）与 `fallbackSearchTitles`（主标题/系列名补搜），彻底修复《哈利·波特与魔法石》等剧集/电影详情无法匹配 TMDB 数据的问题。\n\n## 1.2.16\n\n`scrape` 返回 `originalTitle` 并将全部联合导演以 `, ` 拼接返回（如 `安东尼·罗素, 乔·罗素`），修复跨源详情归并时《复仇者联盟5》《悲惨世界》等因缺少原名或联合导演字段被宿主端丢弃、只显示单源豆瓣数据的问题。\n\n## 1.2.15\n\n支持 TMDB 跨语言别名唯一命中兜底：当中文标题配合严格年份搜索在 TMDB 仅返回 1 条纯外文条目时（如 `哈利·波特与魔法石` 命中 `Harry Potter`、`以他人之名` 命中 `En nombre de otro`），直接采用该唯一匹配结果获取 Logo 与剧照，同时不误伤同语言不匹配场景。\n\n## 1.2.14\n\n当完整标题在 TMDB 搜索无命中时，自动提取主标题/系列名（如 `哈利·波特与魔法石` → `哈利·波特`、`复仇者联盟5：末日降临` → `复仇者联盟5`）补搜一次并保持年份严格校验，解决豆瓣附带第一季/副标题时无法命中 TMDB 剧集/电影 Logo 的问题。\n\n## 1.2.13\n\n放宽 `resolveWork` 标题匹配策略：标题归一化移除中英文标点（如间隔号 `·`、冒号等），支持前缀/主标题匹配与原名回退，并在多候选时按匹配度、票数与热度择优（保持年份严格一致），修复部分影片/剧集因标点差异、副标题或多同名结果无法获取 Logo 的问题。\n\n## 1.2.12\n\n声明此刮削源可提供的作品资料字段，供 Folio 按字段选择来源；在已有演职员数据中返回可靠的演员 ID，不增加请求或改变网络权限。\n\n## 1.2.8\n\n按系列名、季号和当季首播年份匹配分季剧集及综艺，补齐首页背景图和片名标志。\n\n## 1.2.7\n\n支持 Folio 全局搜索。新增按 ID 查询作品、人物及分类图片。\n\n## 1.2.6\n\n支持按作品查询相似影片、详情及剧集分季资料。\n\n## 1.2.5\n\n按作品查询背景和海报原图，提供图片评分、票数及尺寸。\n\n## 1.2.2\n\n声明最低 Folio 版本 1.0.0，添加插件商店详情页作为主页。\n\n## 1.2.1\n\n迁移至 Folio V2 加密签名包。\n",
+      "icon": "",
+      "screenshots": [],
+      "sourceDigest": "2999f275b5977756b3eadc4bbd53f9132ffdd75a008a3a49d397f1bc6c63b3e4",
+      "sha256": "5b8fcb608bcfdebb934cbed0beb61b1e319e31c64f9709e160458d3efcdf4311",
+      "size": 54263,
+      "packageURL": "https://cave.im/plugins/packages/scraper_tmdb/1.2.24.folio",
+      "publishedAt": "2026-12-30T14:59:43Z",
+      "signingKeyId": "7f0fb237b3ff4d53de7351a8b7edb01bea6a499880d6bcb6ac5e155047ef2e6b"
+    },
     {
       "id": "scraper_tmdb",
       "name": "TMDB",
